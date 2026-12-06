@@ -1,0 +1,164 @@
+/* A published output as a card: a small picture of it, what it is, its title underlined in the signal colour, and
+   "Open" with an arrow. The whole card opens it; the one already open in the workspace reads "Showing". */
+
+.card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px 10px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--surface);
+  transition: border-color var(--dur-1) var(--ease-out);
+}
+
+.card:hover {
+  border-color: var(--text);
+}
+
+.card:active {
+  background: var(--surface-2);
+}
+
+.card:has(.title:focus-visible) {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+/* consecutive cards read as one list */
+.card + .card {
+  margin-top: calc(var(--s4) * -1 + var(--s2));
+}
+
+.thumb {
+  box-sizing: content-box;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 64px;
+  height: 48px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.thumb[data-type="map"] {
+  background: var(--bg);
+}
+
+.thumb svg {
+  display: block;
+}
+
+.glyph {
+  color: var(--text-3);
+}
+
+.site {
+  fill: none;
+  stroke: var(--text-3);
+  stroke-width: 1;
+}
+
+.chosen {
+  fill: var(--signal);
+}
+
+/* row lines and cell text in the strong line at half strength, so they read in dark as well as light */
+.rule {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  opacity: 0.5;
+}
+
+.head {
+  stroke: var(--line-strong);
+  stroke-width: 2;
+}
+
+.cell {
+  stroke: var(--line-strong);
+  stroke-width: 2;
+  opacity: 0.5;
+}
+
+.tick {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 1.6;
+}
+
+.bar,
+.dot {
+  fill: var(--text-2);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.kind {
+  display: block;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-2);
+}
+
+.title {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+  text-align: left;
+  text-decoration: underline 1px var(--signal);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.title::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.title:focus-visible {
+  outline: none;
+}
+
+.card:hover .title {
+  text-decoration-thickness: 2px;
+}
+
+.open,
+.showing {
+  flex: none;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.open {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+}
+
+.open svg {
+  color: var(--signal);
+  transition: transform 120ms var(--ease-out);
+}
+
+.card:hover .open svg {
+  transform: translateX(2px);
+}
+
+.showing {
+  color: var(--text-2);
+}

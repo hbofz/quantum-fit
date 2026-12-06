@@ -1,0 +1,4 @@
+# Consented, unbuilt solar farms of 5 MW or more in Buckinghamshire, from the Renewable Energy Planning Database
+# (DESNZ, Q3 2026 extract, Open Government Licence). British National Grid coordinates converted to latitude and longitude.
+title = "Fund consented solar farms"
+prompt = "These are the solar farms in Buckinghamshire that have planning permission but are not yet built, from the UK government's Renewable Energy Planning Database. We want to fund some of them, but two farms within 5 km of each other would compete for the same local grid connection, so we fund at most one of any such pair. Which farms should we fund to add the most megawatts, and how does Pasqal's emulator do on this compared with the classical answer?"

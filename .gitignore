@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+.DS_Store
+.env
+.env.*
+
+# sessions, caches and fetched data
+runs/
+data/basemap/
+samples/portfolio/daily_closes.csv
+
+# local notes
+CLAUDE.md
+.superpowers/
+docs/superpowers/

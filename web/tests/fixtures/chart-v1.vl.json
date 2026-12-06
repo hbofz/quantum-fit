@@ -1,0 +1,104 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "title": "Risk and return by holding",
+ "data": {
+  "values": [
+   {
+    "ticker": "AAPL",
+    "sector": "Technology",
+    "return": 0.214,
+    "volatility": 0.281
+   },
+   {
+    "ticker": "MSFT",
+    "sector": "Technology",
+    "return": 0.198,
+    "volatility": 0.262
+   },
+   {
+    "ticker": "NVDA",
+    "sector": "Technology",
+    "return": 0.412,
+    "volatility": 0.503
+   },
+   {
+    "ticker": "JNJ",
+    "sector": "Health care",
+    "return": 0.061,
+    "volatility": 0.164
+   },
+   {
+    "ticker": "XOM",
+    "sector": "Energy",
+    "return": 0.139,
+    "volatility": 0.297
+   },
+   {
+    "ticker": "JPM",
+    "sector": "Financials",
+    "return": 0.152,
+    "volatility": 0.241
+   },
+   {
+    "ticker": "PG",
+    "sector": "Consumer staples",
+    "return": 0.074,
+    "volatility": 0.168
+   },
+   {
+    "ticker": "KO",
+    "sector": "Consumer staples",
+    "return": 0.069,
+    "volatility": 0.159
+   },
+   {
+    "ticker": "CAT",
+    "sector": "Industrials",
+    "return": 0.173,
+    "volatility": 0.284
+   },
+   {
+    "ticker": "NEE",
+    "sector": "Utilities",
+    "return": 0.058,
+    "volatility": 0.221
+   }
+  ]
+ },
+ "mark": {
+  "type": "point",
+  "filled": true,
+  "size": 80
+ },
+ "encoding": {
+  "x": {
+   "field": "volatility",
+   "type": "quantitative",
+   "title": "Annual volatility",
+   "axis": {
+    "format": ".0%"
+   }
+  },
+  "y": {
+   "field": "return",
+   "type": "quantitative",
+   "title": "Annual return",
+   "axis": {
+    "format": ".0%"
+   }
+  },
+  "tooltip": [
+   {
+    "field": "ticker"
+   },
+   {
+    "field": "return",
+    "format": ".1%"
+   },
+   {
+    "field": "volatility",
+    "format": ".1%"
+   }
+  ]
+ }
+}

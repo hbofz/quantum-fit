@@ -1,0 +1,122 @@
+/*
+ * The type scale. Archivo sets the interface, and its width is the data voice: axis labels, legends and schedule
+ * labels run at 87.5% width, tables and narration at 100%. Source Serif 4 sets documents and nothing else.
+ * JetBrains Mono sets identifiers, code and raw output only (base.css).
+ *
+ * Each step is a class carrying size, line height, weight and tracking as longhands, so it never resets the width
+ * or the figure style set by .data and .num. Headings differ by size and weight only. No italics for emphasis.
+ */
+
+.t-caption {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 450;
+  letter-spacing: 0.005em;
+}
+
+.t-small {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.t-body {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.t-narration {
+  max-width: 54ch;
+  font-size: 17px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-wrap: pretty;
+}
+
+.t-title {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.t-heading {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.t-figure {
+  font-size: 34px;
+  line-height: 38px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+/* A document, with a serif and a longer measure, and more leading than the interface. */
+.t-doc {
+  max-width: 68ch;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+.t-doc h1 {
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.t-doc h2 {
+  margin-top: 26px;
+  font-size: 21px;
+  line-height: 28px;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.t-doc > * + * {
+  margin-top: 13px;
+}
+
+.t-doc > h2 + * {
+  margin-top: 8px;
+}
+
+/* Width as the data voice. Archivo's word space narrows with the width and is tight at small sizes to begin with,
+   so condensed and caption text get a little back. */
+.data,
+.t-figure {
+  font-stretch: 87.5%;
+}
+
+/* Tables run at the full width, even inside condensed text. */
+.table {
+  font-stretch: 100%;
+}
+
+.data,
+.table,
+.t-caption {
+  word-spacing: 0.06em;
+}
+
+/* Prose keeps the proportional lining figures set on body; figures that align in a column or change in place
+   (table cells, timers, key figures, axis ticks, live values) are tabular. */
+.num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Identifiers match 14 px table rows and read at body size elsewhere, never at caption size. */
+.id {
+  font-size: clamp(14px, 1em, 15px);
+}

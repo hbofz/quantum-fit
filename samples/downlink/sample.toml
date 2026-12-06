@@ -1,0 +1,3 @@
+# Passes computed with Skyfield from CelesTrak's Earth-resources TLEs (epoch 2026-11-16), elevation mask 5 degrees.
+title = "Book Sentinel ground station passes"
+prompt = "These are the satellite passes over our three ground stations on the morning of 17 November 2026. They cover Sentinel-1A, Sentinel-2A, Sentinel-2B and Sentinel-2C over Svalbard, Kiruna and Inuvik between 07:00 and 09:00 UTC, computed from current orbital elements. A station can talk to one satellite at a time, and a satellite can use one station at a time. Every pass is a chance to send commands and check a satellite's health, so we want as many contacts as possible. Which passes should we book, and how does Pasqal's emulator do on this against the classical answer?"

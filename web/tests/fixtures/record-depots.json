@@ -1,0 +1,2052 @@
+{
+ "job_id": "q1",
+ "backend": "local",
+ "emulator": "emu-sv",
+ "approximate": false,
+ "settings": {
+  "dt": 10
+ },
+ "batch_id": "local-a66b585938fa",
+ "atoms": 12,
+ "shots": 500,
+ "timings": {
+  "queued_s": 6.891998054925352e-06,
+  "ran_s": 16.658496723997814,
+  "seconds": 16.697
+ },
+ "replayed": false,
+ "facts": {
+  "weights_in_problem": true,
+  "weights_used_in_quantum_run": true,
+  "weights_need_local_detuning": true,
+  "embedding": "geometric",
+  "mismatches": 0,
+  "fresnel_check": [
+   "minimum distance 3.47 µm is below 5 µm",
+   "pulse amplitude 12.57 rad/µs exceeds the 11.31 rad/µs maximum",
+   "pulse detuning 125.66 rad/µs exceeds the 62.83 rad/µs maximum",
+   "needs a custom trap layout"
+  ],
+  "statements": [
+   "The weights were applied through local detuning, which the emulator supports and no current Pasqal QPU offers."
+  ]
+ },
+ "record": {
+  "items": [
+   {
+    "atom": 0,
+    "id": "Birmingham",
+    "label": "Birmingham",
+    "weight": 1460.0
+   },
+   {
+    "atom": 1,
+    "id": "Coventry",
+    "label": "Coventry",
+    "weight": 640.0
+   },
+   {
+    "atom": 2,
+    "id": "Leicester",
+    "label": "Leicester",
+    "weight": 720.0
+   },
+   {
+    "atom": 3,
+    "id": "Nottingham",
+    "label": "Nottingham",
+    "weight": 790.0
+   },
+   {
+    "atom": 4,
+    "id": "Derby",
+    "label": "Derby",
+    "weight": 530.0
+   },
+   {
+    "atom": 5,
+    "id": "Stoke-on-Trent",
+    "label": "Stoke-on-Trent",
+    "weight": 480.0
+   },
+   {
+    "atom": 6,
+    "id": "Northampton",
+    "label": "Northampton",
+    "weight": 450.0
+   },
+   {
+    "atom": 7,
+    "id": "Worcester",
+    "label": "Worcester",
+    "weight": 260.0
+   },
+   {
+    "atom": 8,
+    "id": "Lincoln",
+    "label": "Lincoln",
+    "weight": 300.0
+   },
+   {
+    "atom": 9,
+    "id": "Peterborough",
+    "label": "Peterborough",
+    "weight": 430.0
+   },
+   {
+    "atom": 10,
+    "id": "Milton Keynes",
+    "label": "Milton Keynes",
+    "weight": 570.0
+   },
+   {
+    "atom": 11,
+    "id": "Hereford",
+    "label": "Hereford",
+    "weight": 170.0
+   }
+  ],
+  "weight_label": "weekly pallets",
+  "conflicts": {
+   "pairs": [
+    [
+     "Birmingham",
+     "Coventry"
+    ],
+    [
+     "Birmingham",
+     "Worcester"
+    ],
+    [
+     "Coventry",
+     "Leicester"
+    ],
+    [
+     "Leicester",
+     "Nottingham"
+    ],
+    [
+     "Leicester",
+     "Derby"
+    ],
+    [
+     "Nottingham",
+     "Derby"
+    ],
+    [
+     "Northampton",
+     "Milton Keynes"
+    ],
+    [
+     "Worcester",
+     "Hereford"
+    ]
+   ],
+   "radius": 40.0,
+   "geographic": true,
+   "coords": {
+    "Birmingham": [
+     52.4862,
+     -1.8904
+    ],
+    "Coventry": [
+     52.4068,
+     -1.5197
+    ],
+    "Leicester": [
+     52.6369,
+     -1.1398
+    ],
+    "Nottingham": [
+     52.9548,
+     -1.1581
+    ],
+    "Derby": [
+     52.9225,
+     -1.4746
+    ],
+    "Stoke-on-Trent": [
+     53.0027,
+     -2.1794
+    ],
+    "Northampton": [
+     52.2405,
+     -0.9027
+    ],
+    "Worcester": [
+     52.192,
+     -2.22
+    ],
+    "Lincoln": [
+     53.2307,
+     -0.5406
+    ],
+    "Peterborough": [
+     52.5695,
+     -0.2405
+    ],
+    "Milton Keynes": [
+     52.0406,
+     -0.7594
+    ],
+    "Hereford": [
+     52.0565,
+     -2.716
+    ]
+   }
+  },
+  "register": {
+   "atoms_um": [
+    [
+     -5.359,
+     -1.343
+    ],
+    [
+     -1.348,
+     -2.756
+    ],
+    [
+     2.762,
+     1.339
+    ],
+    [
+     2.564,
+     6.998
+    ],
+    [
+     -0.86,
+     6.423
+    ],
+    [
+     -8.486,
+     7.85
+    ],
+    [
+     5.328,
+     -5.716
+    ],
+    [
+     -8.925,
+     -6.579
+    ],
+    [
+     9.246,
+     11.908
+    ],
+    [
+     12.493,
+     0.14
+    ],
+    [
+     6.878,
+     -9.274
+    ],
+    [
+     -14.292,
+     -8.991
+    ]
+   ],
+   "method": "geometric",
+   "blockade_um": 6.402675875387433,
+   "scale_um_per_unit": 0.16006689688468584,
+   "unit": "km",
+   "mismatched": []
+  },
+  "pulse": {
+   "duration_ns": 4000,
+   "amplitude": [
+    1e-09,
+    4.850055051963065,
+    12.566370614359172,
+    11.882582923954192,
+    1e-09
+   ],
+   "detuning": [
+    -125.66370614359172,
+    -23.735663070454464,
+    2.429518510655143,
+    13.330733571729787,
+    31.06390344878028
+   ],
+   "local_depth": 35.0,
+   "local_weights": [
+    0.0,
+    0.5616438356164384,
+    0.5068493150684932,
+    0.45890410958904104,
+    0.636986301369863,
+    0.6712328767123288,
+    0.6917808219178082,
+    0.821917808219178,
+    0.7945205479452055,
+    0.7054794520547945,
+    0.6095890410958904,
+    0.8835616438356164
+   ]
+  },
+  "readings": {
+   "rows": [
+    {
+     "bits": "100101000110",
+     "count": 64,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Peterborough",
+      "Milton Keynes"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Peterborough",
+      "Milton Keynes"
+     ],
+     "score": 3730.0
+    },
+    {
+     "bits": "100101000010",
+     "count": 43,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Milton Keynes"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Milton Keynes"
+     ],
+     "score": 3300.0
+    },
+    {
+     "bits": "100100000110",
+     "count": 32,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Peterborough",
+      "Milton Keynes"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Peterborough",
+      "Milton Keynes"
+     ],
+     "score": 3250.0
+    },
+    {
+     "bits": "100101001110",
+     "count": 22,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Lincoln",
+      "Peterborough",
+      "Milton Keynes"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Lincoln",
+      "Peterborough",
+      "Milton Keynes"
+     ],
+     "score": 4030.0
+    },
+    {
+     "bits": "101001000110",
+     "count": 22,
+     "chosen": [
+      "Birmingham",
+      "Leicester",
+      "Stoke-on-Trent",
+      "Peterborough",
+      "Milton Keynes"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Leicester",
+      "Stoke-on-Trent",
+      "Peterborough",
+      "Milton Keynes"
+     ],
+     "score": 3660.0
+    },
+    {
+     "bits": "100101000111",
+     "count": 17,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Peterborough",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Peterborough",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "score": 3900.0
+    },
+    {
+     "bits": "100101100100",
+     "count": 16,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Northampton",
+      "Peterborough"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Northampton",
+      "Peterborough"
+     ],
+     "score": 3610.0
+    },
+    {
+     "bits": "100101001010",
+     "count": 13,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Lincoln",
+      "Milton Keynes"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Lincoln",
+      "Milton Keynes"
+     ],
+     "score": 3600.0
+    },
+    {
+     "bits": "100101000100",
+     "count": 12,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Peterborough"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Peterborough"
+     ],
+     "score": 3160.0
+    },
+    {
+     "bits": "100101100000",
+     "count": 12,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Northampton"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Northampton"
+     ],
+     "score": 3180.0
+    },
+    {
+     "bits": "101001001110",
+     "count": 12,
+     "chosen": [
+      "Birmingham",
+      "Leicester",
+      "Stoke-on-Trent",
+      "Lincoln",
+      "Peterborough",
+      "Milton Keynes"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Leicester",
+      "Stoke-on-Trent",
+      "Lincoln",
+      "Peterborough",
+      "Milton Keynes"
+     ],
+     "score": 3960.0
+    },
+    {
+     "bits": "100100100100",
+     "count": 11,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Northampton",
+      "Peterborough"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Northampton",
+      "Peterborough"
+     ],
+     "score": 3130.0
+    },
+    {
+     "bits": "100101000000",
+     "count": 9,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent"
+     ],
+     "score": 2730.0
+    },
+    {
+     "bits": "101001000010",
+     "count": 9,
+     "chosen": [
+      "Birmingham",
+      "Leicester",
+      "Stoke-on-Trent",
+      "Milton Keynes"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Leicester",
+      "Stoke-on-Trent",
+      "Milton Keynes"
+     ],
+     "score": 3230.0
+    },
+    {
+     "bits": "100100000111",
+     "count": 8,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Peterborough",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Peterborough",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "score": 3420.0
+    },
+    {
+     "bits": "100100001010",
+     "count": 8,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Lincoln",
+      "Milton Keynes"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Lincoln",
+      "Milton Keynes"
+     ],
+     "score": 3120.0
+    },
+    {
+     "bits": "100100001110",
+     "count": 8,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Lincoln",
+      "Peterborough",
+      "Milton Keynes"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Lincoln",
+      "Peterborough",
+      "Milton Keynes"
+     ],
+     "score": 3550.0
+    },
+    {
+     "bits": "101001000111",
+     "count": 8,
+     "chosen": [
+      "Birmingham",
+      "Leicester",
+      "Stoke-on-Trent",
+      "Peterborough",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Leicester",
+      "Stoke-on-Trent",
+      "Peterborough",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "score": 3830.0
+    },
+    {
+     "bits": "101001001010",
+     "count": 8,
+     "chosen": [
+      "Birmingham",
+      "Leicester",
+      "Stoke-on-Trent",
+      "Lincoln",
+      "Milton Keynes"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Leicester",
+      "Stoke-on-Trent",
+      "Lincoln",
+      "Milton Keynes"
+     ],
+     "score": 3530.0
+    },
+    {
+     "bits": "100100000010",
+     "count": 7,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Milton Keynes"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Milton Keynes"
+     ],
+     "score": 2820.0
+    },
+    {
+     "bits": "101000000110",
+     "count": 7,
+     "chosen": [
+      "Birmingham",
+      "Leicester",
+      "Peterborough",
+      "Milton Keynes"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Leicester",
+      "Peterborough",
+      "Milton Keynes"
+     ],
+     "score": 3180.0
+    },
+    {
+     "bits": "100101000011",
+     "count": 6,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "score": 3470.0
+    },
+    {
+     "bits": "100101101100",
+     "count": 6,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Northampton",
+      "Lincoln",
+      "Peterborough"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Northampton",
+      "Lincoln",
+      "Peterborough"
+     ],
+     "score": 3910.0
+    },
+    {
+     "bits": "101000000010",
+     "count": 6,
+     "chosen": [
+      "Birmingham",
+      "Leicester",
+      "Milton Keynes"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Leicester",
+      "Milton Keynes"
+     ],
+     "score": 2750.0
+    },
+    {
+     "bits": "101000001010",
+     "count": 6,
+     "chosen": [
+      "Birmingham",
+      "Leicester",
+      "Lincoln",
+      "Milton Keynes"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Leicester",
+      "Lincoln",
+      "Milton Keynes"
+     ],
+     "score": 3050.0
+    },
+    {
+     "bits": "100001001110",
+     "count": 5,
+     "chosen": [
+      "Birmingham",
+      "Stoke-on-Trent",
+      "Lincoln",
+      "Peterborough",
+      "Milton Keynes"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Stoke-on-Trent",
+      "Lincoln",
+      "Peterborough",
+      "Milton Keynes"
+     ],
+     "score": 3240.0
+    },
+    {
+     "bits": "100101000101",
+     "count": 5,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Peterborough",
+      "Hereford"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Peterborough",
+      "Hereford"
+     ],
+     "score": 3330.0
+    },
+    {
+     "bits": "100101101000",
+     "count": 5,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Northampton",
+      "Lincoln"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Northampton",
+      "Lincoln"
+     ],
+     "score": 3480.0
+    },
+    {
+     "bits": "100100000100",
+     "count": 4,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Peterborough"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Peterborough"
+     ],
+     "score": 2680.0
+    },
+    {
+     "bits": "100100100000",
+     "count": 4,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Northampton"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Northampton"
+     ],
+     "score": 2700.0
+    },
+    {
+     "bits": "100101001000",
+     "count": 4,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Lincoln"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Lincoln"
+     ],
+     "score": 3030.0
+    },
+    {
+     "bits": "100101001111",
+     "count": 4,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Lincoln",
+      "Peterborough",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Lincoln",
+      "Peterborough",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "score": 4200.0
+    },
+    {
+     "bits": "101001001100",
+     "count": 4,
+     "chosen": [
+      "Birmingham",
+      "Leicester",
+      "Stoke-on-Trent",
+      "Lincoln",
+      "Peterborough"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Leicester",
+      "Stoke-on-Trent",
+      "Lincoln",
+      "Peterborough"
+     ],
+     "score": 3390.0
+    },
+    {
+     "bits": "101001001111",
+     "count": 4,
+     "chosen": [
+      "Birmingham",
+      "Leicester",
+      "Stoke-on-Trent",
+      "Lincoln",
+      "Peterborough",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Leicester",
+      "Stoke-on-Trent",
+      "Lincoln",
+      "Peterborough",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "score": 4130.0
+    },
+    {
+     "bits": "100001000010",
+     "count": 3,
+     "chosen": [
+      "Birmingham",
+      "Stoke-on-Trent",
+      "Milton Keynes"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Stoke-on-Trent",
+      "Milton Keynes"
+     ],
+     "score": 2510.0
+    },
+    {
+     "bits": "100010001110",
+     "count": 3,
+     "chosen": [
+      "Birmingham",
+      "Derby",
+      "Lincoln",
+      "Peterborough",
+      "Milton Keynes"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Derby",
+      "Lincoln",
+      "Peterborough",
+      "Milton Keynes"
+     ],
+     "score": 3290.0
+    },
+    {
+     "bits": "100011000110",
+     "count": 3,
+     "chosen": [
+      "Birmingham",
+      "Derby",
+      "Stoke-on-Trent",
+      "Peterborough",
+      "Milton Keynes"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Derby",
+      "Stoke-on-Trent",
+      "Peterborough",
+      "Milton Keynes"
+     ],
+     "score": 3470.0
+    },
+    {
+     "bits": "100100000011",
+     "count": 3,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "score": 2990.0
+    },
+    {
+     "bits": "100100000101",
+     "count": 3,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Peterborough",
+      "Hereford"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Peterborough",
+      "Hereford"
+     ],
+     "score": 2850.0
+    },
+    {
+     "bits": "100100101000",
+     "count": 3,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Northampton",
+      "Lincoln"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Northampton",
+      "Lincoln"
+     ],
+     "score": 3000.0
+    },
+    {
+     "bits": "100101001101",
+     "count": 3,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Lincoln",
+      "Peterborough",
+      "Hereford"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Lincoln",
+      "Peterborough",
+      "Hereford"
+     ],
+     "score": 3630.0
+    },
+    {
+     "bits": "100101100001",
+     "count": 3,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Northampton",
+      "Hereford"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Northampton",
+      "Hereford"
+     ],
+     "score": 3350.0
+    },
+    {
+     "bits": "101000000111",
+     "count": 3,
+     "chosen": [
+      "Birmingham",
+      "Leicester",
+      "Peterborough",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Leicester",
+      "Peterborough",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "score": 3350.0
+    },
+    {
+     "bits": "101000001110",
+     "count": 3,
+     "chosen": [
+      "Birmingham",
+      "Leicester",
+      "Lincoln",
+      "Peterborough",
+      "Milton Keynes"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Leicester",
+      "Lincoln",
+      "Peterborough",
+      "Milton Keynes"
+     ],
+     "score": 3480.0
+    },
+    {
+     "bits": "101001001011",
+     "count": 3,
+     "chosen": [
+      "Birmingham",
+      "Leicester",
+      "Stoke-on-Trent",
+      "Lincoln",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Leicester",
+      "Stoke-on-Trent",
+      "Lincoln",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "score": 3700.0
+    },
+    {
+     "bits": "100000001110",
+     "count": 2,
+     "chosen": [
+      "Birmingham",
+      "Lincoln",
+      "Peterborough",
+      "Milton Keynes"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Lincoln",
+      "Peterborough",
+      "Milton Keynes"
+     ],
+     "score": 2760.0
+    },
+    {
+     "bits": "100001000110",
+     "count": 2,
+     "chosen": [
+      "Birmingham",
+      "Stoke-on-Trent",
+      "Peterborough",
+      "Milton Keynes"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Stoke-on-Trent",
+      "Peterborough",
+      "Milton Keynes"
+     ],
+     "score": 2940.0
+    },
+    {
+     "bits": "100010000010",
+     "count": 2,
+     "chosen": [
+      "Birmingham",
+      "Derby",
+      "Milton Keynes"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Derby",
+      "Milton Keynes"
+     ],
+     "score": 2560.0
+    },
+    {
+     "bits": "100010000110",
+     "count": 2,
+     "chosen": [
+      "Birmingham",
+      "Derby",
+      "Peterborough",
+      "Milton Keynes"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Derby",
+      "Peterborough",
+      "Milton Keynes"
+     ],
+     "score": 2990.0
+    },
+    {
+     "bits": "100010001010",
+     "count": 2,
+     "chosen": [
+      "Birmingham",
+      "Derby",
+      "Lincoln",
+      "Milton Keynes"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Derby",
+      "Lincoln",
+      "Milton Keynes"
+     ],
+     "score": 2860.0
+    },
+    {
+     "bits": "100011101000",
+     "count": 2,
+     "chosen": [
+      "Birmingham",
+      "Derby",
+      "Stoke-on-Trent",
+      "Northampton",
+      "Lincoln"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Derby",
+      "Stoke-on-Trent",
+      "Northampton",
+      "Lincoln"
+     ],
+     "score": 3220.0
+    },
+    {
+     "bits": "100100001011",
+     "count": 2,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Lincoln",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Lincoln",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "score": 3290.0
+    },
+    {
+     "bits": "100101001011",
+     "count": 2,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Lincoln",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Lincoln",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "score": 3770.0
+    },
+    {
+     "bits": "100101101001",
+     "count": 2,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Northampton",
+      "Lincoln",
+      "Hereford"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Northampton",
+      "Lincoln",
+      "Hereford"
+     ],
+     "score": 3650.0
+    },
+    {
+     "bits": "101000000011",
+     "count": 2,
+     "chosen": [
+      "Birmingham",
+      "Leicester",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Leicester",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "score": 2920.0
+    },
+    {
+     "bits": "101001000100",
+     "count": 2,
+     "chosen": [
+      "Birmingham",
+      "Leicester",
+      "Stoke-on-Trent",
+      "Peterborough"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Leicester",
+      "Stoke-on-Trent",
+      "Peterborough"
+     ],
+     "score": 3090.0
+    },
+    {
+     "bits": "101001000101",
+     "count": 2,
+     "chosen": [
+      "Birmingham",
+      "Leicester",
+      "Stoke-on-Trent",
+      "Peterborough",
+      "Hereford"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Leicester",
+      "Stoke-on-Trent",
+      "Peterborough",
+      "Hereford"
+     ],
+     "score": 3260.0
+    },
+    {
+     "bits": "101001101100",
+     "count": 2,
+     "chosen": [
+      "Birmingham",
+      "Leicester",
+      "Stoke-on-Trent",
+      "Northampton",
+      "Lincoln",
+      "Peterborough"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Leicester",
+      "Stoke-on-Trent",
+      "Northampton",
+      "Lincoln",
+      "Peterborough"
+     ],
+     "score": 3840.0
+    },
+    {
+     "bits": "101001101101",
+     "count": 2,
+     "chosen": [
+      "Birmingham",
+      "Leicester",
+      "Stoke-on-Trent",
+      "Northampton",
+      "Lincoln",
+      "Peterborough",
+      "Hereford"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Leicester",
+      "Stoke-on-Trent",
+      "Northampton",
+      "Lincoln",
+      "Peterborough",
+      "Hereford"
+     ],
+     "score": 4010.0
+    },
+    {
+     "bits": "101010001011",
+     "count": 2,
+     "chosen": [
+      "Birmingham",
+      "Leicester",
+      "Derby",
+      "Lincoln",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "kept": false,
+     "closed": [
+      "Derby"
+     ],
+     "items": [
+      "Birmingham",
+      "Leicester",
+      "Lincoln",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "score": 3220.0
+    },
+    {
+     "bits": "100000000110",
+     "count": 1,
+     "chosen": [
+      "Birmingham",
+      "Peterborough",
+      "Milton Keynes"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Peterborough",
+      "Milton Keynes"
+     ],
+     "score": 2460.0
+    },
+    {
+     "bits": "100000101100",
+     "count": 1,
+     "chosen": [
+      "Birmingham",
+      "Northampton",
+      "Lincoln",
+      "Peterborough"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Northampton",
+      "Lincoln",
+      "Peterborough"
+     ],
+     "score": 2640.0
+    },
+    {
+     "bits": "100001000011",
+     "count": 1,
+     "chosen": [
+      "Birmingham",
+      "Stoke-on-Trent",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Stoke-on-Trent",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "score": 2680.0
+    },
+    {
+     "bits": "100001000111",
+     "count": 1,
+     "chosen": [
+      "Birmingham",
+      "Stoke-on-Trent",
+      "Peterborough",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Stoke-on-Trent",
+      "Peterborough",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "score": 3110.0
+    },
+    {
+     "bits": "100001001000",
+     "count": 1,
+     "chosen": [
+      "Birmingham",
+      "Stoke-on-Trent",
+      "Lincoln"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Stoke-on-Trent",
+      "Lincoln"
+     ],
+     "score": 2240.0
+    },
+    {
+     "bits": "100010000000",
+     "count": 1,
+     "chosen": [
+      "Birmingham",
+      "Derby"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Derby"
+     ],
+     "score": 1990.0
+    },
+    {
+     "bits": "100010000100",
+     "count": 1,
+     "chosen": [
+      "Birmingham",
+      "Derby",
+      "Peterborough"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Derby",
+      "Peterborough"
+     ],
+     "score": 2420.0
+    },
+    {
+     "bits": "100010100000",
+     "count": 1,
+     "chosen": [
+      "Birmingham",
+      "Derby",
+      "Northampton"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Derby",
+      "Northampton"
+     ],
+     "score": 2440.0
+    },
+    {
+     "bits": "100011000010",
+     "count": 1,
+     "chosen": [
+      "Birmingham",
+      "Derby",
+      "Stoke-on-Trent",
+      "Milton Keynes"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Derby",
+      "Stoke-on-Trent",
+      "Milton Keynes"
+     ],
+     "score": 3040.0
+    },
+    {
+     "bits": "100011001010",
+     "count": 1,
+     "chosen": [
+      "Birmingham",
+      "Derby",
+      "Stoke-on-Trent",
+      "Lincoln",
+      "Milton Keynes"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Derby",
+      "Stoke-on-Trent",
+      "Lincoln",
+      "Milton Keynes"
+     ],
+     "score": 3340.0
+    },
+    {
+     "bits": "100011001011",
+     "count": 1,
+     "chosen": [
+      "Birmingham",
+      "Derby",
+      "Stoke-on-Trent",
+      "Lincoln",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Derby",
+      "Stoke-on-Trent",
+      "Lincoln",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "score": 3510.0
+    },
+    {
+     "bits": "100100000000",
+     "count": 1,
+     "chosen": [
+      "Birmingham",
+      "Nottingham"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham"
+     ],
+     "score": 2250.0
+    },
+    {
+     "bits": "100100000001",
+     "count": 1,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Hereford"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Hereford"
+     ],
+     "score": 2420.0
+    },
+    {
+     "bits": "100100001101",
+     "count": 1,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Lincoln",
+      "Peterborough",
+      "Hereford"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Lincoln",
+      "Peterborough",
+      "Hereford"
+     ],
+     "score": 3150.0
+    },
+    {
+     "bits": "100100001111",
+     "count": 1,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Lincoln",
+      "Peterborough",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Lincoln",
+      "Peterborough",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "score": 3720.0
+    },
+    {
+     "bits": "100100101001",
+     "count": 1,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Northampton",
+      "Lincoln",
+      "Hereford"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Northampton",
+      "Lincoln",
+      "Hereford"
+     ],
+     "score": 3170.0
+    },
+    {
+     "bits": "100101001100",
+     "count": 1,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Lincoln",
+      "Peterborough"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Lincoln",
+      "Peterborough"
+     ],
+     "score": 3460.0
+    },
+    {
+     "bits": "100101010010",
+     "count": 1,
+     "chosen": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Worcester",
+      "Milton Keynes"
+     ],
+     "kept": false,
+     "closed": [
+      "Worcester"
+     ],
+     "items": [
+      "Birmingham",
+      "Nottingham",
+      "Stoke-on-Trent",
+      "Milton Keynes"
+     ],
+     "score": 3300.0
+    },
+    {
+     "bits": "101000001011",
+     "count": 1,
+     "chosen": [
+      "Birmingham",
+      "Leicester",
+      "Lincoln",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Leicester",
+      "Lincoln",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "score": 3220.0
+    },
+    {
+     "bits": "101000001111",
+     "count": 1,
+     "chosen": [
+      "Birmingham",
+      "Leicester",
+      "Lincoln",
+      "Peterborough",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Leicester",
+      "Lincoln",
+      "Peterborough",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "score": 3650.0
+    },
+    {
+     "bits": "101000101000",
+     "count": 1,
+     "chosen": [
+      "Birmingham",
+      "Leicester",
+      "Northampton",
+      "Lincoln"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Leicester",
+      "Northampton",
+      "Lincoln"
+     ],
+     "score": 2930.0
+    },
+    {
+     "bits": "101001000011",
+     "count": 1,
+     "chosen": [
+      "Birmingham",
+      "Leicester",
+      "Stoke-on-Trent",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Leicester",
+      "Stoke-on-Trent",
+      "Milton Keynes",
+      "Hereford"
+     ],
+     "score": 3400.0
+    },
+    {
+     "bits": "101001001000",
+     "count": 1,
+     "chosen": [
+      "Birmingham",
+      "Leicester",
+      "Stoke-on-Trent",
+      "Lincoln"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Leicester",
+      "Stoke-on-Trent",
+      "Lincoln"
+     ],
+     "score": 2960.0
+    },
+    {
+     "bits": "101001001001",
+     "count": 1,
+     "chosen": [
+      "Birmingham",
+      "Leicester",
+      "Stoke-on-Trent",
+      "Lincoln",
+      "Hereford"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Leicester",
+      "Stoke-on-Trent",
+      "Lincoln",
+      "Hereford"
+     ],
+     "score": 3130.0
+    },
+    {
+     "bits": "101001001101",
+     "count": 1,
+     "chosen": [
+      "Birmingham",
+      "Leicester",
+      "Stoke-on-Trent",
+      "Lincoln",
+      "Peterborough",
+      "Hereford"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "Birmingham",
+      "Leicester",
+      "Stoke-on-Trent",
+      "Lincoln",
+      "Peterborough",
+      "Hereford"
+     ],
+     "score": 3560.0
+    },
+    {
+     "bits": "101011000010",
+     "count": 1,
+     "chosen": [
+      "Birmingham",
+      "Leicester",
+      "Derby",
+      "Stoke-on-Trent",
+      "Milton Keynes"
+     ],
+     "kept": false,
+     "closed": [
+      "Derby"
+     ],
+     "items": [
+      "Birmingham",
+      "Leicester",
+      "Stoke-on-Trent",
+      "Milton Keynes"
+     ],
+     "score": 3230.0
+    }
+   ],
+   "shots": 500,
+   "feasible": 496,
+   "best": {
+    "items": [
+     "Birmingham",
+     "Nottingham",
+     "Stoke-on-Trent",
+     "Lincoln",
+     "Peterborough",
+     "Milton Keynes",
+     "Hereford"
+    ],
+    "score": 4200.0,
+    "count": 4
+   },
+   "random_best": 4030.0,
+   "random_shots": 500
+  }
+ }
+}

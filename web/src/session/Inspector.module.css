@@ -1,0 +1,200 @@
+/* The inspector: every step on the left, the chosen one's detail on the right; stacked on a phone. */
+
+.inspector {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--surface);
+}
+
+.head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  min-height: 39px;
+  padding: 0 var(--s4) 0 var(--s2);
+  border-bottom: 1px solid var(--line);
+}
+
+.back {
+  min-width: 0;
+  padding-left: 4px;
+  gap: 2px;
+  border-color: transparent;
+}
+
+.back svg {
+  flex: none;
+  rotate: 180deg;
+}
+
+.count {
+  flex: none;
+  color: var(--text-3);
+}
+
+.body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 280px minmax(0, 1fr);
+  min-height: 0;
+}
+
+.steps {
+  min-height: 0;
+  margin: 0;
+  padding: var(--s2) 0;
+  overflow-y: auto;
+  border-right: 1px solid var(--line);
+  list-style: none;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  gap: var(--s2);
+  width: 100%;
+  padding: 5px var(--s4) 5px var(--s3);
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.step:hover {
+  color: var(--text);
+}
+
+.step[aria-current="true"] {
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.step:focus-visible {
+  outline-offset: -2px;
+}
+
+.n {
+  color: var(--text-3);
+  text-align: right;
+  font-weight: 400;
+}
+
+.label {
+  min-width: 0;
+}
+
+.time {
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.step[data-status="running"] .time {
+  color: var(--live);
+}
+
+.step[data-status="failed"] .time {
+  color: var(--text-2);
+}
+
+/* a step that stopped with an error says so in ink and grey, never in the colour of a failed session */
+.failed {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--text-2);
+}
+
+.failed > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--text);
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  min-width: 0;
+  min-height: 0;
+  padding: var(--s4) var(--s5) var(--s6);
+  overflow-y: auto;
+}
+
+.detailHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--s3);
+}
+
+.block {
+  display: grid;
+  justify-items: start;
+  gap: var(--s1);
+  min-width: 0;
+}
+
+.caption {
+  margin: 0;
+  color: var(--text-3);
+}
+
+.pre {
+  justify-self: stretch;
+  margin: 0;
+  padding: var(--s2) var(--s3);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--well);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 18px;
+  white-space: pre;
+}
+
+.quiet {
+  color: var(--text-3);
+}
+
+.paths {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.none {
+  padding: var(--s4) var(--s5);
+  color: var(--text-3);
+}
+
+@media (max-width: 899px) {
+  .inspector {
+    overflow-y: auto;
+  }
+
+  .body {
+    display: block;
+  }
+
+  .steps {
+    max-height: 40dvh;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .detail {
+    overflow: visible;
+    padding: var(--s4);
+  }
+}

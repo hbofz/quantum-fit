@@ -1,0 +1,184 @@
+{
+ "type": "FeatureCollection",
+ "style": {
+  "label": "ticker",
+  "color_by": "sector",
+  "tooltip": [
+   "name",
+   "city"
+  ],
+  "highlight": "held"
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.03,
+     37.33
+    ]
+   },
+   "properties": {
+    "ticker": "AAPL",
+    "name": "Apple",
+    "sector": "Technology",
+    "city": "Cupertino",
+    "held": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.12,
+     47.64
+    ]
+   },
+   "properties": {
+    "ticker": "MSFT",
+    "name": "Microsoft",
+    "sector": "Technology",
+    "city": "Redmond",
+    "held": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -121.96,
+     37.37
+    ]
+   },
+   "properties": {
+    "ticker": "NVDA",
+    "name": "Nvidia",
+    "sector": "Technology",
+    "city": "Santa Clara",
+    "held": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -74.45,
+     40.5
+    ]
+   },
+   "properties": {
+    "ticker": "JNJ",
+    "name": "Johnson & Johnson",
+    "sector": "Health care",
+    "city": "New Brunswick",
+    "held": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.46,
+     30.17
+    ]
+   },
+   "properties": {
+    "ticker": "XOM",
+    "name": "Exxon Mobil",
+    "sector": "Energy",
+    "city": "Spring",
+    "held": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -73.98,
+     40.76
+    ]
+   },
+   "properties": {
+    "ticker": "JPM",
+    "name": "JPMorgan Chase",
+    "sector": "Financials",
+    "city": "New York",
+    "held": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -84.51,
+     39.1
+    ]
+   },
+   "properties": {
+    "ticker": "PG",
+    "name": "Procter & Gamble",
+    "sector": "Consumer staples",
+    "city": "Cincinnati",
+    "held": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -84.39,
+     33.77
+    ]
+   },
+   "properties": {
+    "ticker": "KO",
+    "name": "Coca-Cola",
+    "sector": "Consumer staples",
+    "city": "Atlanta",
+    "held": false
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -97.76,
+     32.92
+    ]
+   },
+   "properties": {
+    "ticker": "CAT",
+    "name": "Caterpillar",
+    "sector": "Industrials",
+    "city": "Irving",
+    "held": true
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -80.06,
+     26.89
+    ]
+   },
+   "properties": {
+    "ticker": "NEE",
+    "name": "NextEra Energy",
+    "sector": "Utilities",
+    "city": "Juno Beach",
+    "held": true
+   }
+  }
+ ]
+}

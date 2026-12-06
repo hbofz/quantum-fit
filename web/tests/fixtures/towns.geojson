@@ -1,0 +1,352 @@
+{
+ "type": "FeatureCollection",
+ "style": {
+  "label": "name",
+  "size_by": "weekly_pallets",
+  "tooltip": [
+   "name",
+   "weekly_pallets",
+   "from",
+   "to",
+   "km"
+  ]
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.8904,
+     52.4862
+    ]
+   },
+   "properties": {
+    "name": "Birmingham",
+    "weekly_pallets": 1460
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.5197,
+     52.4068
+    ]
+   },
+   "properties": {
+    "name": "Coventry",
+    "weekly_pallets": 640
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.1398,
+     52.6369
+    ]
+   },
+   "properties": {
+    "name": "Leicester",
+    "weekly_pallets": 720
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.1581,
+     52.9548
+    ]
+   },
+   "properties": {
+    "name": "Nottingham",
+    "weekly_pallets": 790
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -1.4746,
+     52.9225
+    ]
+   },
+   "properties": {
+    "name": "Derby",
+    "weekly_pallets": 530
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.1794,
+     53.0027
+    ]
+   },
+   "properties": {
+    "name": "Stoke-on-Trent",
+    "weekly_pallets": 480
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.9027,
+     52.2405
+    ]
+   },
+   "properties": {
+    "name": "Northampton",
+    "weekly_pallets": 450
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.22,
+     52.192
+    ]
+   },
+   "properties": {
+    "name": "Worcester",
+    "weekly_pallets": 260
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.5406,
+     53.2307
+    ]
+   },
+   "properties": {
+    "name": "Lincoln",
+    "weekly_pallets": 300
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.2405,
+     52.5695
+    ]
+   },
+   "properties": {
+    "name": "Peterborough",
+    "weekly_pallets": 430
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.7594,
+     52.0406
+    ]
+   },
+   "properties": {
+    "name": "Milton Keynes",
+    "weekly_pallets": 570
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -2.716,
+     52.0565
+    ]
+   },
+   "properties": {
+    "name": "Hereford",
+    "weekly_pallets": 170
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -1.1581,
+      52.9548
+     ],
+     [
+      -1.4746,
+      52.9225
+     ]
+    ]
+   },
+   "properties": {
+    "from": "Nottingham",
+    "to": "Derby",
+    "km": 21.5
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -0.9027,
+      52.2405
+     ],
+     [
+      -0.7594,
+      52.0406
+     ]
+    ]
+   },
+   "properties": {
+    "from": "Northampton",
+    "to": "Milton Keynes",
+    "km": 24.3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -1.8904,
+      52.4862
+     ],
+     [
+      -1.5197,
+      52.4068
+     ]
+    ]
+   },
+   "properties": {
+    "from": "Birmingham",
+    "to": "Coventry",
+    "km": 26.6
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -1.1398,
+      52.6369
+     ],
+     [
+      -1.1581,
+      52.9548
+     ]
+    ]
+   },
+   "properties": {
+    "from": "Leicester",
+    "to": "Nottingham",
+    "km": 35.4
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -1.5197,
+      52.4068
+     ],
+     [
+      -1.1398,
+      52.6369
+     ]
+    ]
+   },
+   "properties": {
+    "from": "Coventry",
+    "to": "Leicester",
+    "km": 36.3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -2.22,
+      52.192
+     ],
+     [
+      -2.716,
+      52.0565
+     ]
+    ]
+   },
+   "properties": {
+    "from": "Worcester",
+    "to": "Hereford",
+    "km": 37.1
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -1.1398,
+      52.6369
+     ],
+     [
+      -1.4746,
+      52.9225
+     ]
+    ]
+   },
+   "properties": {
+    "from": "Leicester",
+    "to": "Derby",
+    "km": 38.9
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -1.8904,
+      52.4862
+     ],
+     [
+      -2.22,
+      52.192
+     ]
+    ]
+   },
+   "properties": {
+    "from": "Birmingham",
+    "to": "Worcester",
+    "km": 39.6
+   }
+  }
+ ]
+}

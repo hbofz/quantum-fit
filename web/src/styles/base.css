@@ -1,0 +1,387 @@
+/* Primitives shared by every component. Colours come from tokens.css only. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 22px;
+  font-variant-numeric: lining-nums proportional-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+strong {
+  font-weight: 600;
+}
+
+code,
+pre,
+.id {
+  font-family: var(--font-mono);
+}
+
+code {
+  font-size: 0.92em;
+}
+
+.id {
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+/* Panel: a header row (title, optional meta, optional toolbar) over its content. No shadow. */
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+}
+
+/* The meta drops under the title when both do not fit, so neither is ever cut short. */
+.panel-head {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--s2);
+  min-height: 32px;
+  padding: 3px var(--s3);
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.panel-title {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.panel-head > :nth-child(2) {
+  margin-left: auto;
+}
+
+.panel-meta {
+  overflow: hidden;
+  color: var(--text-3);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 450;
+  letter-spacing: 0.005em;
+  text-overflow: ellipsis;
+}
+
+.panel-tools {
+  display: flex;
+  flex: none;
+  gap: var(--s1);
+}
+
+/* Buttons: 32 px by default, 28 px with .small. Labels name the action. Every button but a quiet one is a solid
+   surface at rest, and every enabled one takes an ink border on hover; signal fills the primary action. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 var(--s3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-1) var(--ease-out),
+    border-color var(--dur-1) var(--ease-out);
+}
+
+/* :where() keeps these at the specificity of .btn, so the pressed and disabled rules below and a component's own
+   borderless rule still win. */
+.btn:where(:not(.quiet)) {
+  background: var(--surface);
+}
+
+.btn:where(:hover:not(:disabled)) {
+  border-color: var(--text);
+}
+
+.btn.small {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 14px;
+}
+
+.btn.primary {
+  border-color: var(--signal);
+  background: var(--signal);
+  color: var(--on-signal);
+}
+
+.btn.quiet:hover,
+.btn.quiet[aria-pressed="true"] {
+  background: var(--surface-2);
+}
+
+.btn.quiet[aria-pressed="true"] {
+  border-color: var(--text);
+}
+
+.btn.primary:hover:not(:disabled) {
+  border-color: var(--primary-hover);
+  background: var(--primary-hover);
+}
+
+.btn:active:not(:disabled) {
+  background: var(--surface-2);
+  border-color: var(--text);
+}
+
+.btn.primary:active:not(:disabled) {
+  border-color: var(--primary-press);
+  background: var(--primary-press);
+}
+
+.btn:disabled {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--text-3);
+  cursor: not-allowed;
+}
+
+/* Tabs: an underline on the selected tab, never pills. */
+.tabs {
+  display: flex;
+  gap: var(--s1);
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: none;
+}
+
+.tabs [role="tab"] {
+  flex: none;
+  margin-bottom: -1px;
+  padding: 9px 10px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--text-2);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tabs [role="tab"]:hover {
+  color: var(--text);
+}
+
+.tabs [role="tab"][aria-selected="true"] {
+  border-bottom-color: var(--signal);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.tabs [role="tab"]:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Chip: a dot (or a leading glyph) plus a word, never colour alone. */
+.chip {
+  --dot: var(--text-3);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  color: var(--text-2);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.chip::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+
+.chip:has(> svg)::before {
+  display: none;
+}
+
+.chip > svg {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  margin-left: -2px;
+}
+
+.chip.live { --dot: var(--live); color: var(--text); }
+.chip.live::before { animation: live-fade 1.6s ease-in-out infinite; }
+.chip.decision { --dot: var(--decision); border-color: var(--decision); color: var(--decision); font-weight: 600; }
+.chip.ok { --dot: var(--ok); }
+.chip.err { color: var(--err); }
+.chip.err > svg { color: var(--err); }
+.chip.classical { --dot: var(--classical); }
+.chip.quantum { --dot: var(--quantum); }
+.chip.classical::before,
+.chip.quantum::before { width: 7px; height: 7px; border-radius: 0; }
+.chip.quantum::before { rotate: 45deg; }
+
+/* Table: dense, sticky header, numbers right-aligned in .num cells; type.css keeps it at the full width. */
+.table-wrap {
+  min-height: 0;
+  overflow: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 6px var(--s2);
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text-2);
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 5px var(--s2);
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.table tr > :first-child {
+  padding-left: var(--s3);
+}
+
+.table tr > :last-child {
+  padding-right: var(--s3);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table .num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* The live dot: opacity only, never a transform; static under reduced motion. */
+.live-dot {
+  display: inline-block;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--live);
+  animation: live-fade 1.6s ease-in-out infinite;
+}
+
+@keyframes live-fade {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* The one entry treatment: the first paint of an artifact fades in, with no movement. */
+.appear {
+  animation: appear var(--dur-1) var(--ease-out) both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Errors always carry the Close glyph and a word, then a plain explanation. An error line is a refusal, so it stays in
+   ink; crimson is kept for a session that failed, which a notice says. */
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--text);
+}
+
+.error > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--text);
+}
+
+.error > strong {
+  flex: none;
+  color: var(--text);
+}
+
+/* Floating layers (tooltips, menus) are the only elements with a shadow. */
+.popover {
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

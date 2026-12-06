@@ -1,0 +1,132 @@
+.composer {
+  display: grid;
+  gap: var(--s2);
+}
+
+.box {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-panel);
+  background: var(--bg);
+  transition: border-color var(--dur-1) var(--ease-out);
+}
+
+.box:focus-within {
+  border-color: var(--text-2);
+}
+
+.box[data-disabled] {
+  border-color: var(--line);
+}
+
+/* One row: the message, then Attach files and Send; it grows only while a message is being typed. */
+.row {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 5px 5px 5px 0;
+}
+
+.text {
+  flex: 1;
+  display: block;
+  min-width: 0;
+  min-height: 30px;
+  max-height: 160px;
+  padding: 5px 0 5px var(--s3);
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  resize: none;
+  field-sizing: content;
+}
+
+.text:focus-visible {
+  outline: none;
+}
+
+.text::placeholder {
+  color: var(--text-3);
+}
+
+.text:disabled {
+  cursor: not-allowed;
+}
+
+/* Off, the reason fills the row, with the same margin on both sides, unless Stop closes the row. */
+.row:has(.text:disabled):not(:has(> :global(.btn))) {
+  padding-right: var(--s3);
+}
+
+.row > :global(.btn) {
+  padding: 0 8px;
+}
+
+.attach {
+  flex: none;
+  gap: 4px;
+  border-color: transparent;
+  color: var(--text-2);
+}
+
+.attach:hover {
+  color: var(--text);
+}
+
+@supports not (field-sizing: content) {
+  .text:disabled:placeholder-shown {
+    min-height: 50px;
+  }
+}
+
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  margin: 0;
+  padding: var(--s2) var(--s2) 0;
+  list-style: none;
+}
+
+.file {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  height: 26px;
+  padding: 0 2px 0 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+
+.name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.size {
+  flex: none;
+  color: var(--text-3);
+}
+
+.remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.remove:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}

@@ -1,0 +1,4 @@
+# Daily closes adjusted for dividends and splits, from Yahoo Finance, 18 November 2024 to 13 November 2026.
+# The prices are not included: scripts/fetch_portfolio_prices.py downloads them into daily_closes.csv here.
+title = "Choose a diversified stock portfolio"
+prompt = "These are two years of daily closing prices, adjusted for dividends and splits, for sixteen large US stocks. We never hold two stocks whose daily returns have a correlation above 0.5. Using the past two years as the estimate of future returns and risk, which stocks should we hold for the best return for the risk taken, with a risk aversion of 0.5? Show how Pasqal's emulator does on this next to the classical answer."

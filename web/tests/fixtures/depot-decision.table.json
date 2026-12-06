@@ -1,0 +1,117 @@
+{
+ "columns": [
+  {
+   "name": "Town",
+   "type": "text",
+   "format": "text"
+  },
+  {
+   "name": "Weekly pallets",
+   "type": "number",
+   "format": "integer"
+  },
+  {
+   "name": "Open",
+   "type": "bool"
+  },
+  {
+   "name": "Decision",
+   "type": "text",
+   "format": "text"
+  },
+  {
+   "name": "Reason",
+   "type": "text",
+   "format": "text"
+  }
+ ],
+ "rows": [
+  [
+   "Birmingham",
+   1460,
+   true,
+   "Open",
+   "Selected"
+  ],
+  [
+   "Nottingham",
+   790,
+   true,
+   "Open",
+   "Selected"
+  ],
+  [
+   "Leicester",
+   720,
+   false,
+   "Do not open",
+   "Within 40 km of Nottingham (35.4 km)"
+  ],
+  [
+   "Coventry",
+   640,
+   false,
+   "Do not open",
+   "Within 40 km of Birmingham (26.6 km)"
+  ],
+  [
+   "Milton Keynes",
+   570,
+   true,
+   "Open",
+   "Selected"
+  ],
+  [
+   "Derby",
+   530,
+   false,
+   "Do not open",
+   "Within 40 km of Nottingham (21.5 km)"
+  ],
+  [
+   "Stoke-on-Trent",
+   480,
+   true,
+   "Open",
+   "Selected"
+  ],
+  [
+   "Northampton",
+   450,
+   false,
+   "Do not open",
+   "Within 40 km of Milton Keynes (24.3 km)"
+  ],
+  [
+   "Peterborough",
+   430,
+   true,
+   "Open",
+   "Selected"
+  ],
+  [
+   "Lincoln",
+   300,
+   true,
+   "Open",
+   "Selected"
+  ],
+  [
+   "Worcester",
+   260,
+   false,
+   "Do not open",
+   "Within 40 km of Hereford (37.1 km) and Birmingham (39.6 km)"
+  ],
+  [
+   "Hereford",
+   170,
+   true,
+   "Open",
+   "Selected"
+  ]
+ ],
+ "total_rows": 12,
+ "chosen": "Open",
+ "key": "Weekly pallets"
+}

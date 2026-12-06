@@ -1,0 +1,25 @@
+/* A titled panel whose body scrolls when the panel is shorter than its content. */
+
+.frame {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.body > :global(.table-wrap) {
+  flex: none;
+  overflow: visible;
+}
+
+.later {
+  flex: none;
+  padding: var(--s2) var(--s3) var(--s3);
+  color: var(--text-3);
+}

@@ -1,0 +1,359 @@
+/* The conversation: steps as quiet rows on a thin rail, finished groups as one summary line, the quantum
+   run as a card of its own. One line is live at a time. */
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Each letter dips in turn, so a wave runs along the line; opacity only. */
+.shimmer > span {
+  animation: wave 1.8s ease-in-out infinite;
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.caret {
+  display: inline-block;
+  width: 7px;
+  height: 16px;
+  margin-left: 2px;
+  vertical-align: -2px;
+  background: var(--text);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Steps */
+
+.group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rows {
+  --row: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A row's hover fill reaches a little past the text on both sides, so the marks and times stay on the column's edges. */
+.row,
+.summary,
+.thinking,
+.planRow {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 10px;
+  width: calc(100% + 12px);
+  min-height: var(--row, 28px);
+  margin: 0 -6px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+}
+
+.row,
+.summary {
+  cursor: pointer;
+  transition: background-color var(--dur-1) var(--ease-out);
+}
+
+.row:hover,
+.summary:hover {
+  background: var(--surface-2);
+}
+
+.mark {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: var(--text-3);
+}
+
+/* The rail: a hairline from each mark to the next. */
+.rows .mark::before,
+.rows .mark::after {
+  content: "";
+  position: absolute;
+  left: 7.5px;
+  width: 1px;
+  height: calc((var(--row) - 16px) / 2);
+  background: var(--line);
+}
+
+.rows .mark::before {
+  bottom: 100%;
+}
+
+.rows .mark::after {
+  top: 100%;
+}
+
+.rows > li:first-child .mark::before,
+.rows > li:last-child .mark::after {
+  display: none;
+}
+
+.still {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--live);
+}
+
+/* a step waiting on a quantum run takes the run's colour */
+.still[data-quantum],
+.mark > [data-quantum] {
+  background: var(--quantum);
+}
+
+.ok {
+  color: var(--ok);
+}
+
+.retried {
+  color: var(--text-2);
+}
+
+/* a step that stopped with an error is marked in ink, never in the colour of a failed session */
+.problem {
+  color: var(--text);
+}
+
+.note {
+  color: var(--text-2);
+}
+
+.label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row[data-live] .label,
+.thinking .label {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.tag {
+  margin-left: var(--s2);
+  color: var(--text-3);
+}
+
+/* A duration joins its number and unit with a no-break space, a whole cell wide in the mono face; word spacing
+   applies to it too, so this brings "9 s" back to the width of the mockup's tight figures. */
+.time {
+  color: var(--text-3);
+  word-spacing: -0.35em;
+}
+
+/* The summary: a disclosure caret, the group's mark, the count, the steps in one sentence cut to the line, and the time. */
+.summary {
+  display: flex;
+  gap: 10px;
+  min-height: 32px;
+}
+
+.summary > .mark {
+  flex: none;
+}
+
+.disclosure {
+  flex: none;
+  color: var(--text-3);
+  transition: transform 120ms var(--ease-out);
+}
+
+.summary[aria-expanded="true"] .disclosure {
+  transform: rotate(90deg);
+}
+
+.count {
+  flex: none;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.sentence {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.summary > .time {
+  flex: none;
+  margin-left: auto;
+}
+
+/* the retry is said after the cut sentence, so it always shows; the comma stays with the sentence, so a cut leaves "che... retried once" */
+.retriedWords {
+  flex: none;
+  margin-left: -6px;
+  color: var(--text-2);
+}
+
+/* An opened group's rows sit under the summary's mark. */
+.opened {
+  padding-left: 22px;
+}
+
+.verifierError {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.verifierError > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--text);
+}
+
+/* A subagent's group: who it is and what it was asked, then its rows, then what it said, under the labels. */
+.title {
+  margin: 4px 0 2px;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.said {
+  margin-top: var(--s1);
+  padding-left: 26px;
+  color: var(--text-2);
+}
+
+.thinking {
+  width: auto;
+}
+
+/* The plan */
+
+/* A static note, so no box: a bordered box in the conversation always means "press me". */
+.plan {
+  min-width: 0;
+}
+
+.plan .rows {
+  --row: 24px;
+}
+
+.planTitle {
+  margin-bottom: 2px;
+  color: var(--text-3);
+}
+
+/* Plan items wrap rather than cut, so the mark sits on the first line and the rail runs on the row itself. */
+.planRow {
+  position: relative;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: start;
+}
+
+.planRow .mark {
+  margin-top: 4px;
+}
+
+.planRow .label {
+  padding: 3px 0;
+  overflow: visible;
+  white-space: normal;
+}
+
+.plan .rows .mark::before,
+.plan .rows .mark::after {
+  display: none;
+}
+
+.planRow:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  bottom: -4px;
+  left: 13.5px;
+  width: 1px;
+  background: var(--line);
+}
+
+.planRow[data-status="current"] .label {
+  color: var(--text);
+}
+
+.planRow[data-status="planned"] .label {
+  color: var(--text-3);
+}
+
+/* The fit verdict */
+
+/* A notice: a filled circle with an exclamation mark, then one sentence and what to do next, with no box */
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.notice > svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.notice strong {
+  font-weight: 600;
+}
+
+/* only a session that failed is crimson, its glyph and its words */
+.notice[data-tone="err"] {
+  color: var(--err);
+}
+
+/* Closing line */
+
+.closing {
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+  color: var(--text-2);
+  font-weight: 500;
+}
+
+/* A quantum run's card right under the step that started it sits in line with the step's label. */
+.group + .jobCard {
+  margin-top: calc(var(--s4) * -1 + var(--s1));
+  margin-left: 26px;
+}

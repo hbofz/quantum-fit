@@ -1,0 +1,21 @@
+# Maps and charts
+
+Read this before you publish any map, chart or table. Publish a table through `show()`, so it can carry its key column.
+
+Give every figure a title that states what it proves, in the person's terms, such as "Six pilot stores cover 82% of weekly visitors" rather than "Store map". A reader who sees only the title should know the answer. Write the caption the same way, about what the figure shows of the answer, such as "The seven sites held are marked", never how it is drawn, such as "coloured by sector", which a map that marks the answer no longer is.
+
+On a map, mark the answer in the data. Give every feature a true or false property saying whether it was chosen, and name that property in the style as `highlight`. It alone decides the colours, whatever `color_by` says. Label only the chosen items, and label them with names that identify them, such as the store's street or the site's own name rather than "Site 4". Show the quantity that was optimised, such as visitors, pallets or cost, in the size of the marks with `size_by` or in the labels, so the reader can see why these items won. When a rule excluded a site that was not chosen, give it `ruled_out_by`, the chosen item that ruled it out, and `distance_km`, how far it lies from that item; both show on hover.
+
+The map fits its view to the chosen items, not to every record in the file. When three or more items are chosen, it leaves out of the view any of them that lies farther from the middle of the chosen than three times the median distance from that middle. Name each such item in the caption, such as "Two candidates in the islands are outside the view".
+
+Keep one colour scheme for the whole session: the chosen items take the answer colour and everything else is grey. In a chart, name colours by their role: `signal` for the answer, `grey` for the rest, and `quantum` and `classical` when comparing the two engines, such as `alt.condition(alt.datum.chosen, alt.value("signal"), alt.value("grey"))`. Never use more than four colours in a chart; a chart that asks for more is drawn in greys, so when there are more groups than that, show the largest three and put the rest in grey as "other". Label lines and bars directly at their ends instead of with a legend wherever the chart allows. A schedule or timeline is coloured by what matters to the decision, not one colour per row.
+
+When the answer rests on a spacing or coverage rule, draw the rule. For a minimum distance between chosen sites, draw a circle of half the minimum distance around each chosen site, so the circles never overlap while the rule holds. For a coverage radius, draw the radius around each chosen site and shade what it reaches. Give the rule shapes a property and name it in the style as `rule`, with the legend's words as its value, such as "500 m around each chosen site"; the map draws these shapes as dashed outlines with no fill. Only the rule's own shapes carry `rule`: an outline of the study area or any other context shape gets no rule value, or stays off the map.
+
+Every table names its `key`, the column the question is about, such as the loss in a ranking, which stays in view however wide the table is: `show(df, title, key="Loss ($)")`. For a table of options, also pass `chosen="Chosen"`, a true or false column marking the recommendation, which the site draws as ticks.
+
+Table figures drop trailing zeros, so a decimal column shows 3.10 as "3.1". Show money in whole units where that is honest, as a whole-number column with the currency in its name, such as "Annual cost ($)". When cents matter, write the amounts as text such as "$3.10", always with two decimals and no thousands separators, because the table sorts text by the numbers inside it and a comma would place "$1,240.00" before "$999.00".
+
+Look at the picture `publish` returns. If labels overlap, the view is wrong or a chosen item is hidden, fix the file and republish under the same title, passing `change=` with one sentence on what changed, such as "Moves the downtown edge out to I-35W". When the person changes the question, publish the new answer under a new title, so each title keeps one answer.
+
+For example, one map of solar farms chosen for batteries framed every farm in the file, islands included, so the chosen farms were packed into a corner under an unreadable band of labels.

@@ -1,0 +1,3 @@
+# Town positions are from GeoNames (cities15000, downloaded 2026-11-16, CC BY 4.0).
+title = "Award exclusive franchise territories"
+prompt = "We are launching a home-improvement franchise in the English Midlands and have applicants in these sixteen towns. Every franchisee gets an exclusive 40 km zone, so no two franchised towns can be closer than 40 km. Which towns should we award to sign the most franchisees, and how does Pasqal's emulator do on this compared with the classical answer?"

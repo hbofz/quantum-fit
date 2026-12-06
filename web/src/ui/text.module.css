@@ -1,0 +1,28 @@
+/* Agent text: paragraphs and lists spaced by half a line, tables at the data width. */
+
+.prose > * + * {
+  margin-top: 0.5lh;
+}
+
+.prose ul,
+.prose ol {
+  margin-bottom: 0;
+  padding-left: 1.25em;
+}
+
+.prose li + li {
+  margin-top: 2px;
+}
+
+.prose li::marker {
+  color: var(--text-3);
+}
+
+.prose :global(.table-wrap) {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+}
+
+.nowrap {
+  white-space: nowrap;
+}

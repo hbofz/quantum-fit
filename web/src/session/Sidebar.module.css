@@ -1,0 +1,232 @@
+/* The sessions sidebar: the site, New session, the sessions by day and the spend, on the second surface. */
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 256px;
+  height: 100vh;
+  height: 100dvh;
+  border-right: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.top {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-h);
+  padding: 0 var(--s2) 0 var(--s4);
+}
+
+.site {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.top .icon {
+  flex: none;
+  width: 28px;
+  padding: 0;
+  border-color: transparent;
+  color: var(--text-2);
+}
+
+.top .icon:hover {
+  background: var(--selected);
+  color: var(--text);
+}
+
+/* the window glyph turned to put its pane on the left, where the sidebar is */
+.mirror {
+  scale: -1 1;
+}
+
+.new {
+  flex: none;
+  padding: var(--s1) var(--s3) var(--s3);
+}
+
+.new .newButton {
+  justify-content: flex-start;
+  gap: var(--s2);
+  width: 100%;
+  height: 38px;
+  padding: 0 var(--s3);
+}
+
+.list {
+  flex: 1;
+  min-height: 0;
+  padding-bottom: var(--s3);
+  overflow-y: auto;
+}
+
+.day {
+  padding: var(--s4) var(--s4) 6px;
+  color: var(--text-2);
+  font-weight: 500;
+}
+
+.group:first-child .day {
+  padding-top: var(--s2);
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0 var(--s2);
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  padding: var(--s2) 10px;
+  border-radius: var(--radius-control);
+  color: var(--text);
+  text-decoration: none;
+  transition: background-color var(--dur-1) var(--ease-out);
+}
+
+.item:hover,
+.item[aria-current="page"] {
+  background: var(--selected);
+}
+
+.title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item[aria-current="page"] .title {
+  font-weight: 500;
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--text-2);
+}
+
+.lineText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* a running session's state, still beside the words: cobalt while a quantum run is out, as in the session's header */
+.liveDot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--live);
+}
+
+.liveDot[data-run] {
+  background: var(--quantum);
+}
+
+.more {
+  margin: var(--s2) 0 0 18px;
+}
+
+.foot {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px var(--s4);
+  border-top: 1px solid var(--line);
+  color: var(--text-2);
+}
+
+/* whose key the sessions run on, over the site's credit */
+.key {
+  display: grid;
+  gap: 2px;
+  max-width: 320px; /* on the home page the row spans the column otherwise */
+  padding-bottom: var(--s2);
+  color: var(--text-2);
+}
+
+.keyTitle {
+  color: var(--text);
+}
+
+.keyRow {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+
+.signOut {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.signOut:hover {
+  color: var(--text);
+}
+
+/* Below 1440 px the sidebar opens over the page from the left, and across the whole width of a phone. A press beside
+   it closes it. */
+
+.away {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+}
+
+.sheet {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 6;
+  display: flex;
+}
+
+@media (max-width: 899px) {
+  .sheet {
+    inset: 0;
+  }
+
+  .sheet .sidebar {
+    width: 100%;
+    border-right: 0;
+  }
+}
+
+/* On the home page below 1440 px: only the days and their sessions, across the column, on the page itself. */
+
+.inline .day {
+  padding-inline: var(--s2);
+}
+
+.inline .items {
+  padding: 0;
+}
+
+.inline .item {
+  padding-inline: var(--s2);
+}
+
+.inline .more {
+  margin-left: var(--s2);
+}

@@ -1,0 +1,655 @@
+/* A session: the conversation, and beside it the workspace, which slides open once there is something to show. */
+
+/* The sessions sidebar when docked, then the session; --sidebar-w is its width, or 0 when it is not docked. */
+.shell {
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Header: the way to the sessions and the request on the left, the session's state and controls on the right. */
+
+.header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--s3);
+  min-width: 0;
+  height: var(--header-h);
+  padding: 0 var(--s4);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  white-space: nowrap;
+}
+
+.site {
+  flex: none;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+
+.sep {
+  flex: none;
+  width: 1px;
+  height: 16px;
+  background: var(--line-strong);
+}
+
+.title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.right {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--s3);
+  margin-left: auto;
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+/* The session's state: a dot and its words, with no box. Cobalt while a quantum run is out, the live colour while the
+   agent works, both fading as the live dot does; still grey when idle, a grey ring once ended, a cross and crimson words when it failed. */
+.status {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* a long state, such as waiting for another session's run, is cut short on a phone; the title holds it whole */
+.statusWord {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.statusDot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-3);
+}
+
+.status[data-dot="quantum"] .statusDot {
+  background: var(--quantum);
+}
+
+.status[data-dot="working"] .statusDot {
+  background: var(--live);
+}
+
+.status[data-dot="ended"] .statusDot {
+  border: 1.5px solid var(--text-3);
+  background: none;
+}
+
+.status[data-dot="error"] {
+  color: var(--err);
+}
+
+.built {
+  padding-left: var(--s3);
+  border-left: 1px solid var(--line-strong);
+}
+
+.header .icon,
+.workHead .icon {
+  flex: none;
+  width: 28px;
+  padding: 0;
+  border-color: transparent;
+  color: var(--text-2);
+}
+
+.header .icon:hover,
+.workHead .icon:hover {
+  color: var(--text);
+}
+
+.lead {
+  margin-left: calc(-1 * var(--s2));
+}
+
+/* the window glyph turned to put its pane on the left, where the sessions are */
+.mirror {
+  scale: -1 1;
+}
+
+/* Body: the conversation across the page, or at 480 px with the workspace open beside it. The workspace's inner box
+   keeps its open width while the column slides, so its content never reflows; the conversation keeps one measure
+   through the slide and takes the wider one only once it has closed. */
+
+@property --desk-measure {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 720px;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.conversation {
+  flex: 0 0 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.body[data-layout="desk"] .conversation {
+  --desk-measure: 720px;
+  --conversation-measure: var(--desk-measure);
+  transition:
+    flex-basis 500ms var(--ease-out),
+    --desk-measure 0s 500ms;
+}
+
+.body[data-open] .conversation {
+  --desk-measure: 480px;
+  flex-basis: 480px;
+  transition: flex-basis 500ms var(--ease-out);
+}
+
+.ended {
+  display: grid;
+  justify-items: start;
+  gap: var(--s3);
+  padding: var(--s1) 0 var(--s2);
+}
+
+.ended > p:first-child {
+  color: var(--text-2);
+}
+
+/* The workspace: its tabs, Files and close, then the chosen tab, the files or the inspector. */
+
+.work {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  background: var(--bg);
+  transition: opacity 500ms var(--ease-out);
+}
+
+.body[data-open] .work {
+  opacity: 1;
+}
+
+/* the rule between the two is the workspace's own edge, so the conversation keeps its full 480 px */
+.workInner {
+  display: flex;
+  flex-direction: column;
+  width: calc(100vw - 480px - var(--sidebar-w));
+  height: 100%;
+  border-left: 1px solid var(--line);
+}
+
+.workHead {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--s1);
+  min-width: 0;
+  height: 40px;
+  padding: 0 var(--s2) 0 var(--s3);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.workHead > .outputs {
+  align-self: stretch;
+  margin-right: var(--s2);
+}
+
+/* One row of outputs; when they do not all fit it scrolls, and the list after it names every one. */
+.outputs {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  gap: var(--s2);
+  min-width: 0;
+}
+
+/*
+ * Its last pixel lies over the head's rule, so the chosen tab's underline sits on it. The tabs in the row share it as
+ * columns that grow alike up to each tab's own width, so only long titles are cut, and only when room is short.
+ */
+.strip {
+  position: relative;
+  display: grid;
+  grid-auto-columns: minmax(0, max-content);
+  grid-auto-flow: column;
+  flex: 1;
+  align-self: flex-end;
+  min-width: 0;
+  margin-bottom: -1px;
+  overflow: hidden;
+  border-bottom: 0;
+}
+
+.strip [role="tab"] {
+  margin-bottom: 0;
+}
+
+/* left out of the row, but laid out so its width is known */
+.strip [data-out] {
+  position: absolute;
+  visibility: hidden;
+}
+
+.more {
+  position: relative;
+  flex: none;
+  align-self: center;
+}
+
+.moreButton {
+  margin: 5px 0;
+}
+
+.more > [aria-expanded="true"] .progressMore {
+  rotate: -90deg;
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 2px);
+  right: 0;
+  z-index: 4;
+  min-width: 260px;
+  max-height: 60vh;
+  margin: 0;
+  padding: var(--s1);
+  overflow-y: auto;
+  list-style: none;
+}
+
+.menu button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 6px var(--s2);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--text-2);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu button:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.menu button[aria-current="true"],
+.menu button[aria-checked="true"] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.strip [role="tab"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* a long title ends in an ellipsis when room is short; a count after it always shows */
+.strip .tabLabel {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dot {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--decision);
+}
+
+/* A count after a label, in the signal colour for a moment after it rises. */
+.count {
+  color: var(--text-3);
+  font-weight: 400;
+  transition: color 600ms;
+}
+
+.count[data-rose] {
+  color: var(--signal);
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* the list after the row opens below its button */
+.progressMore {
+  margin-right: -4px;
+  rotate: 90deg;
+  color: var(--text-3);
+}
+
+.workBody {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  padding: 10px;
+}
+
+/* the inspector fills the body edge to edge, under the tabs */
+.workBody[data-flush] {
+  padding: 0;
+}
+
+.reopen .dot {
+  margin-left: -2px;
+}
+
+/* the files panel is as tall as its lists, scrolling only when they outgrow the workspace */
+.filesPane {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.filesBody {
+  padding: var(--s3) var(--s4) var(--s4);
+}
+
+/* A file the person attached: the Back row edge to edge under the tabs, the file in the usual padding below it */
+.inputPane {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--surface);
+}
+
+.inputBody {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  padding: 10px;
+  background: var(--bg);
+}
+
+.pane {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.pane > section {
+  flex: 1;
+}
+
+/* What the shown version changed, under the panel's head. */
+.change {
+  flex: none;
+  padding: var(--s2) var(--s3);
+  border-bottom: 1px solid var(--line);
+  color: var(--text-2);
+}
+
+.newIn {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* as wide as its button */
+.versionMenu {
+  min-width: 100%;
+}
+
+/* The agent's one line about the output, above it as a figure caption. */
+.caption {
+  flex: none;
+  padding: var(--s2) var(--s3) 0;
+  color: var(--text-2);
+}
+
+.caption + * {
+  margin-top: var(--s2);
+}
+
+.pane:fullscreen {
+  padding: var(--s4);
+  background: var(--bg);
+}
+
+.quiet {
+  color: var(--text-3);
+}
+
+/* A file's row opens the inspector: the whole row is the target, with the hover reaching a little past the text. */
+.fileRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s2);
+  width: calc(100% + var(--s2) * 2);
+  margin: 0 calc(var(--s2) * -1);
+  padding: 3px var(--s2);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fileRow:hover {
+  background: var(--surface-2);
+}
+
+.jobHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--s2);
+}
+
+.jobTitle {
+  font-weight: 600;
+}
+
+.jobState {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-2);
+}
+
+.jobState[data-state="running"],
+.jobState[data-state="queued"] {
+  color: var(--live);
+  font-weight: 500;
+}
+
+.jobError {
+  color: var(--text-2);
+}
+
+.jobLine {
+  color: var(--text-2);
+}
+
+.jobTimes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s3);
+}
+
+.jobExpected {
+  color: var(--text-2);
+}
+
+/* In the inspector the card stands on its own, with the run's own statements under it. */
+.jobFull {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+
+.jobFacts {
+  display: grid;
+  gap: var(--s2);
+  margin-top: var(--s2);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+}
+
+.jobFacts h4 {
+  margin: 0 0 2px;
+  color: var(--text-3);
+}
+
+.jobFacts ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.fileGroup + .fileGroup {
+  margin-top: var(--s3);
+}
+
+.fileGroupTitle {
+  margin: 0 0 2px;
+  color: var(--text-3);
+}
+
+.files {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fileName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fileSize {
+  color: var(--text-3);
+}
+
+/* Phones: one column of conversation, with the session's state on a line under the header; outputs, records and the
+   inspector open as full-screen sheets. */
+
+.statusLine,
+.sheetBar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--s2);
+  min-width: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.statusLine {
+  height: 40px;
+  padding: 0 var(--s2) 0 var(--s4);
+}
+
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.sheetBar {
+  justify-content: space-between;
+  height: var(--header-h);
+  padding: 0 var(--s2);
+}
+
+.back {
+  padding-left: 4px;
+  gap: 2px;
+}
+
+.back svg {
+  rotate: 180deg;
+}
+
+.sheet > .pane > section {
+  border: 0;
+  border-radius: 0;
+}
+
+@media (max-width: 899px) {
+  .header {
+    gap: var(--s2);
+    padding: 0 var(--s2) 0 var(--s4);
+  }
+
+  .sep,
+  .title,
+  .built {
+    display: none;
+  }
+
+  .site {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .right {
+    gap: var(--s1);
+  }
+}

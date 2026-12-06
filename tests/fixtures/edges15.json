@@ -1,0 +1,208 @@
+{
+ "name": "Spain solar battery sites, cluster 0",
+ "objective": "Maximise solar capacity hosting a battery, at most one site per 25 km",
+ "nodes": [
+  {
+   "id": "WKS0060038",
+   "label": "Abertura",
+   "weight": 23.0
+  },
+  {
+   "id": "WKS0065994",
+   "label": "Azonilla",
+   "weight": 8.0
+  },
+  {
+   "id": "WRI1006316",
+   "label": "CASABLANCA",
+   "weight": 49.9
+  },
+  {
+   "id": "WRI1006396",
+   "label": "CONSOLL ORELLANA",
+   "weight": 49.9
+  },
+  {
+   "id": "WKS0060372",
+   "label": "Campo Lugar",
+   "weight": 4.8
+  },
+  {
+   "id": "WKS0060236",
+   "label": "Casas de Don Pedro",
+   "weight": 7.0
+  },
+  {
+   "id": "WKS0060318",
+   "label": "Castuera",
+   "weight": 5.4
+  },
+  {
+   "id": "WKS0060361",
+   "label": "Logros\u00e1n",
+   "weight": 5.0
+  },
+  {
+   "id": "WKS0060123",
+   "label": "Magacela",
+   "weight": 10.9
+  },
+  {
+   "id": "WRI1007925",
+   "label": "SOLABEN 3",
+   "weight": 200.0
+  },
+  {
+   "id": "WRI1007962",
+   "label": "TERMOSOL-2",
+   "weight": 99.8
+  },
+  {
+   "id": "WKS0060111",
+   "label": "Valdecaballeros",
+   "weight": 10.0
+  },
+  {
+   "id": "WKS0060338",
+   "label": "Valdecaballeros Tracker",
+   "weight": 5.1
+  },
+  {
+   "id": "WKS0060125",
+   "label": "Villanueva de Serena",
+   "weight": 10.9
+  },
+  {
+   "id": "WKS0060237",
+   "label": "Z\u00fajar",
+   "weight": 7.0
+  }
+ ],
+ "conflict": {
+  "kind": "edges",
+  "edges": [
+   [
+    "WKS0060038",
+    "WKS0060372"
+   ],
+   [
+    "WKS0060038",
+    "WRI1007962"
+   ],
+   [
+    "WKS0065994",
+    "WKS0060318"
+   ],
+   [
+    "WKS0065994",
+    "WKS0060123"
+   ],
+   [
+    "WRI1006316",
+    "WKS0060236"
+   ],
+   [
+    "WRI1006316",
+    "WKS0060361"
+   ],
+   [
+    "WRI1006316",
+    "WRI1007925"
+   ],
+   [
+    "WRI1006316",
+    "WKS0060111"
+   ],
+   [
+    "WRI1006316",
+    "WKS0060338"
+   ],
+   [
+    "WRI1006396",
+    "WKS0060236"
+   ],
+   [
+    "WRI1006396",
+    "WKS0060123"
+   ],
+   [
+    "WRI1006396",
+    "WRI1007962"
+   ],
+   [
+    "WRI1006396",
+    "WKS0060125"
+   ],
+   [
+    "WKS0060372",
+    "WRI1007962"
+   ],
+   [
+    "WKS0060236",
+    "WKS0060361"
+   ],
+   [
+    "WKS0060236",
+    "WRI1007925"
+   ],
+   [
+    "WKS0060236",
+    "WRI1007962"
+   ],
+   [
+    "WKS0060236",
+    "WKS0060111"
+   ],
+   [
+    "WKS0060236",
+    "WKS0060338"
+   ],
+   [
+    "WKS0060361",
+    "WRI1007925"
+   ],
+   [
+    "WKS0060361",
+    "WRI1007962"
+   ],
+   [
+    "WKS0060361",
+    "WKS0060111"
+   ],
+   [
+    "WKS0060361",
+    "WKS0060338"
+   ],
+   [
+    "WKS0060123",
+    "WKS0060125"
+   ],
+   [
+    "WKS0060123",
+    "WKS0060237"
+   ],
+   [
+    "WRI1007925",
+    "WRI1007962"
+   ],
+   [
+    "WRI1007925",
+    "WKS0060111"
+   ],
+   [
+    "WRI1007925",
+    "WKS0060338"
+   ],
+   [
+    "WKS0060111",
+    "WKS0060338"
+   ],
+   [
+    "WKS0060125",
+    "WKS0060237"
+   ]
+  ]
+ },
+ "weight_label": "MW of solar capacity",
+ "edges_note": "TERMESOL 50 removed: same coordinates as TERMOSOL-2 (99.8 MW), identical clashes, always dominated"
+}

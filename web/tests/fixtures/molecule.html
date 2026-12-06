@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Holdings correlation network</title>
+<style>
+body { font: 15px/1.5 system-ui, sans-serif; margin: 24px; color: #1f2933; background: #fbfaf7; }
+line { stroke: #9aa5b1; stroke-width: 2; }
+circle { stroke: #1f2933; stroke-width: 1.5; }
+.in circle { fill: #2f6f9f; } .in text { fill: #fff; }
+.out circle { fill: #e4e7eb; } .out text { fill: #52606d; }
+text { font-size: 12px; font-weight: 600; text-anchor: middle; }
+</style></head><body>
+<h1>Holdings correlation network</h1>
+<p>A line joins two holdings whose daily returns had a correlation above 0.6. Filled circles are the seven holdings kept.</p>
+<svg viewBox="0 0 600 480" width="600" height="480"><line x1="500" y1="240" x2="462" y2="346"/><line x1="362" y1="411" x2="462" y2="346"/><line x1="500" y1="240" x2="362" y2="411"/><line x1="238" y1="69" x2="138" y2="134"/><line x1="238" y1="411" x2="138" y2="134"/><line x1="138" y1="346" x2="362" y2="69"/><line x1="100" y1="240" x2="362" y2="69"/><g class="out"><circle cx="500" cy="240" r="22"/><text x="500" y="245">AAPL</text></g><g class="in"><circle cx="462" cy="346" r="22"/><text x="462" y="351">MSFT</text></g><g class="out"><circle cx="362" cy="411" r="22"/><text x="362" y="416">NVDA</text></g><g class="in"><circle cx="238" cy="411" r="22"/><text x="238" y="416">JNJ</text></g><g class="in"><circle cx="138" cy="346" r="22"/><text x="138" y="351">XOM</text></g><g class="in"><circle cx="100" cy="240" r="22"/><text x="100" y="245">JPM</text></g><g class="in"><circle cx="138" cy="134" r="22"/><text x="138" y="139">PG</text></g><g class="out"><circle cx="238" cy="69" r="22"/><text x="238" y="74">KO</text></g><g class="in"><circle cx="362" cy="69" r="22"/><text x="362" y="74">CAT</text></g><g class="in"><circle cx="462" cy="134" r="22"/><text x="462" y="139">NEE</text></g></svg>
+</body></html>

@@ -1,0 +1,44 @@
+[project]
+name = "qfit"
+version = "0.1.0"
+description = "Quantum Fit: describe an optimisation problem in plain language and a Claude agent runs it on Pasqal's neutral-atom emulators, next to a classical solve"
+license = "Apache-2.0"
+authors = [
+    { name = "Hamzah Azzam", email = "199298065+hbofz@users.noreply.github.com" }
+]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "claude-agent-sdk==0.2.180",
+    "fastapi==0.162.0",
+    "networkx>=3.7",
+    "numpy>=2.5.4",
+    "pandas>=3.1.1",
+    "pasqal-cloud==0.24.0",
+    "pillow==13.0.0",
+    "playwright==1.64.1",
+    "pulser==1.10.0",
+    "python-multipart==0.0.33",
+    "requests>=2.34.2",
+    "uvicorn==0.54.0",
+]
+
+[project.scripts]
+qfit = "qfit.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.17,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[dependency-groups]
+dev = [
+    "httpx==0.28.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.4.1.post1",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

@@ -1,0 +1,688 @@
+/* Published outputs: charts and maps sit in a well, tables and documents on the panel's surface. */
+
+/* A sentence in place of an output that could not be drawn. */
+.problem {
+  padding: var(--s3);
+}
+
+/* Charts */
+
+.chart {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 360px;
+  overflow: auto;
+  background: var(--bg);
+  font-stretch: 87.5%;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.chart svg {
+  display: block;
+}
+
+/* Vega's tooltip, set as the interface's popover. */
+:global(#vg-tooltip-element.vg-tooltip.custom-theme) {
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  color: var(--text);
+  font: 450 13px/18px var(--font-sans);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+:global(#vg-tooltip-element.custom-theme td.key) {
+  padding-right: var(--s2);
+  color: var(--text-2);
+  font-weight: 450;
+}
+
+/* Maps */
+
+.map {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.well {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 360px;
+  overflow: hidden;
+  background: var(--map-land);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+}
+
+/* a name beside its point; HTML, so it never takes the pointer from the features under it */
+/* the marker sits on the feature with no size of its own; its name hangs off the side declutter chose */
+.labelAt {
+  width: 0;
+  height: 0;
+}
+
+.label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(var(--gap, 9px), -50%);
+  width: max-content;
+  max-width: 12em;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  pointer-events: none;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 4px var(--bg);
+  stroke-linejoin: round;
+}
+
+.label[data-place="left"] {
+  transform: translate(calc(-100% - var(--gap, 9px)), -50%);
+}
+
+.label[data-place="above"] {
+  transform: translate(-50%, calc(-100% - var(--gap, 9px)));
+}
+
+.label[data-place="below"] {
+  transform: translate(-50%, var(--gap, 9px));
+}
+
+.label[data-highlight] {
+  font-weight: 650;
+}
+
+.label[data-hidden] {
+  visibility: hidden;
+}
+
+.well :global(.maplibregl-ctrl-attrib),
+.well :global(.maplibregl-ctrl-attrib.maplibregl-compact) {
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  color: var(--text-2);
+  font: 450 12px/16px var(--font-sans);
+}
+
+.well :global(.maplibregl-ctrl-attrib a) {
+  color: var(--text-2);
+}
+
+:global(:root[data-theme="dark"]) .well :global(.maplibregl-ctrl-attrib-button) {
+  filter: invert(1);
+}
+
+/* A feature's details on hover, as the interface's popover. */
+.tip :global(.maplibregl-popup-tip) {
+  display: none;
+}
+
+.tip :global(.maplibregl-popup-content) {
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  color: var(--text);
+  font: 450 13px/18px var(--font-sans);
+  white-space: pre-line;
+}
+
+.foot {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: var(--s2) var(--s3) var(--s3);
+  border-top: 1px solid var(--line);
+  color: var(--text-2);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--s4);
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend li {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.legend .key {
+  color: var(--text-2);
+  font-weight: 500;
+}
+
+.swatch {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* an answer's marks as the map draws them: a solid dot, a hollow ring, a dashed circle at the rule's strength */
+.mark {
+  flex: none;
+  box-sizing: border-box;
+  border-radius: 50%;
+}
+
+.mark[data-mark="dot"] {
+  width: 10px;
+  height: 10px;
+  background: var(--mark);
+}
+
+/* a crowded map's points not chosen: a faint speck, as drawn */
+.mark[data-mark="speck"] {
+  width: 4px;
+  height: 4px;
+  background: var(--mark);
+  opacity: 0.5;
+}
+
+.mark[data-mark="ring"] {
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid var(--mark);
+}
+
+/* a shape: chosen ones filled faintly within a 2 px edge, the rest a 1 px edge */
+.mark[data-mark="square"],
+.mark[data-mark="outline"] {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--mark);
+  border-radius: var(--radius-control);
+}
+
+.mark[data-mark="square"] {
+  border-width: 2px;
+}
+
+.mark[data-mark="square"]::before {
+  position: absolute;
+  inset: 0;
+  background: var(--mark);
+  opacity: 0.12;
+  content: "";
+}
+
+/* a line: chosen ones 3 px, the rest 1.5 px */
+.mark[data-mark="line"],
+.mark[data-mark="thin"] {
+  width: 16px;
+  height: 3px;
+  border-radius: 0;
+  background: var(--mark);
+}
+
+.mark[data-mark="thin"] {
+  height: 1.5px;
+}
+
+.mark[data-mark="dash"] {
+  width: 14px;
+  height: 14px;
+  border: 1.5px dashed var(--mark);
+  opacity: 0.75;
+}
+
+/* a ramp's two ends, each a swatch beside its figure */
+.ramp {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+/* Tables */
+
+/* The table scrolls inside its own box, so a side with columns out of view can carry its edge. */
+.tableBox {
+  position: relative;
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* the pinned columns and the held header and total layer among themselves, under the edges */
+.tableScroll {
+  isolation: isolate;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+.table th {
+  padding: 0;
+}
+
+/* a figure's header may wrap, so a long name never widens a column of short numbers */
+.table th:global(.num) {
+  white-space: normal;
+}
+
+.oneLine {
+  white-space: nowrap;
+}
+
+/* a total stays below the rows whatever the sort, and in view while they scroll */
+.table tfoot td {
+  position: sticky;
+  bottom: 0;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 0;
+  background: var(--surface);
+  font-weight: 600;
+}
+
+/* Columns out of view: a quiet edge on that side with a button that turns the page. */
+.edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  width: 36px;
+  padding-top: 3px;
+  background: var(--surface);
+}
+
+.edge[data-side="right"] {
+  right: 0;
+  border-left: 1px solid var(--line-strong);
+}
+
+.edge[data-side="left"] {
+  left: 0;
+  border-right: 1px solid var(--line-strong);
+}
+
+.edge[data-side="left"] svg {
+  rotate: 180deg;
+}
+
+.edgeButton {
+  width: 26px;
+  padding: 0;
+}
+
+.edgeButton svg {
+  flex: none;
+}
+
+.table th:first-child {
+  padding-left: calc(var(--s3) - var(--s2));
+}
+
+.table th:last-child {
+  padding-right: calc(var(--s3) - var(--s2));
+}
+
+.sort {
+  display: inline-flex;
+  gap: 2px;
+  align-items: center;
+  width: 100%;
+  padding: 6px var(--s2);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+:global(.num) > .sort {
+  flex-direction: row-reverse;
+}
+
+.sort:hover {
+  color: var(--text);
+}
+
+.sort:focus-visible {
+  outline-offset: -2px;
+}
+
+.sortMark {
+  flex: none;
+  visibility: hidden;
+  color: var(--text-3);
+  rotate: 90deg;
+}
+
+.sort:hover > .sortMark {
+  visibility: visible;
+}
+
+.sortMark[data-dir] {
+  visibility: visible;
+  color: var(--text);
+}
+
+.sortMark[data-dir="asc"] {
+  rotate: -90deg;
+}
+
+.tableFoot {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s3);
+  align-items: center;
+  padding: var(--s2) var(--s3) var(--s3);
+  border-top: 1px solid var(--line);
+  color: var(--text-2);
+}
+
+/* Documents: the serif column at its measure, centred. */
+
+.page {
+  display: flex;
+  justify-content: center;
+  padding: var(--s8) clamp(var(--s4), 4vw, var(--s6)) 48px;
+}
+
+.doc {
+  flex: 0 1 68ch;
+  min-width: 0;
+}
+
+.doc h3 {
+  margin-top: 26px;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+}
+
+.doc h4 {
+  margin-top: 20px;
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 600;
+}
+
+.doc ul,
+.doc ol {
+  padding-left: 1.25em;
+}
+
+.doc li + li {
+  margin-top: 0.25lh;
+}
+
+.doc ul > li::marker,
+.doc ol > li::marker {
+  color: var(--text-3);
+}
+
+.doc a {
+  color: inherit;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 2px;
+}
+
+.doc a:hover {
+  text-decoration-color: currentColor;
+}
+
+.doc blockquote {
+  margin: 13px 0 0;
+  padding-left: var(--s4);
+  border-left: 1px solid var(--line-strong);
+  color: var(--text-2);
+}
+
+.doc pre {
+  overflow-x: auto;
+  padding: var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--surface-2);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.doc hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+/* tables and figures in a document keep the interface's sans and its tabular figures */
+.doc :global(.table-wrap) {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+}
+
+.doc :global(.table) {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.doc :global(.katex-display) {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Files: the pages as images, or the sheets as tables behind tabs, with the download at the head. */
+
+.file {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.fileHead {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s3);
+  align-items: center;
+  padding: var(--s2) var(--s3);
+  border-bottom: 1px solid var(--line);
+  color: var(--text-2);
+}
+
+.fileHead > :last-child {
+  margin-left: auto;
+}
+
+.pages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  align-items: center;
+  padding: var(--s4);
+  background: var(--well);
+}
+
+.pages figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  width: min(100%, 960px);
+  margin: 0;
+}
+
+.pages figcaption {
+  color: var(--text-3);
+}
+
+.pageImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+/* a deck in a single view: its first six pages, three across */
+.contact {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s3);
+  padding: var(--s3);
+  background: var(--well);
+}
+
+.contact figure {
+  width: auto;
+  margin: 0;
+}
+
+.sheets {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.pagesNote {
+  color: var(--text-2);
+  text-align: center;
+}
+
+.textFile {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.textBody {
+  flex: 1;
+  margin: 0;
+  padding: var(--s3);
+  overflow: auto;
+  font-size: 13px;
+  line-height: 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+  color: var(--text);
+  background: var(--well);
+}
+
+.sheetsNote {
+  flex: none;
+  padding: var(--s2) var(--s3) 0;
+  color: var(--text-2);
+}
+
+.sheets > :global(.tabs) {
+  flex: none;
+  padding: 0 var(--s3);
+}
+
+.sheets > :global(.table-wrap) {
+  flex: 1;
+}
+
+/* Images */
+
+.image {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  justify-content: center;
+  padding: var(--s4);
+}
+
+.image img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Interactive pages */
+
+.frame {
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 480px;
+  border: 0;
+  background: var(--surface);
+}
+
+/* A chosen column as ticks: narrow, before the first column, with Yes or No read out but not shown; never a tint. */
+.tick {
+  width: 1px;
+}
+
+.table .tick {
+  padding-right: 0;
+}
+
+.table th.tick {
+  padding-left: var(--s3);
+}
+
+.tick > svg {
+  display: block;
+  margin-top: 3px;
+  color: var(--signal);
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* At any width the ticks, the row label and the key column stay in view as the rest scroll under them, so a wide table
+   never hides the column the question is about. Each one's left is the measured width of the pinned columns before
+   it; while the table scrolls sideways a rule marks where they end, in place of the earlier-columns edge. */
+.table [data-pin] {
+  position: sticky;
+  z-index: 1;
+  background: var(--surface);
+}
+
+.table th,
+.table tfoot td {
+  z-index: 2;
+}
+
+.table th[data-pin],
+.table tfoot td[data-pin] {
+  z-index: 3;
+}
+
+.tableBox[data-overflow] .table [data-pin-last] {
+  border-right: 1px solid var(--line);
+}
+
+.tableBox[data-overflow] .edge[data-side="left"] {
+  display: none;
+}
+
+/* Below 900 px scrolled text wraps within the room the pins leave, so every column can be read whole. */
+@media (max-width: 899px) {
+  .table [data-text]:not([data-pin]) {
+    min-width: min(28ch, var(--room));
+    max-width: var(--room);
+    white-space: normal;
+  }
+}

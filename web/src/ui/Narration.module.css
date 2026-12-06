@@ -1,0 +1,168 @@
+/* The conversation column: narration reads as a document, not as chat bubbles. */
+
+.column {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  background: var(--surface);
+}
+
+.column[data-dragging] {
+  outline: 1px solid var(--text-2);
+  outline-offset: -1px;
+}
+
+/* The column keeps its own place (at the foot while following); the browser's scroll anchoring would move it. */
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+}
+
+.content {
+  padding: var(--s5) var(--s5) var(--s6);
+  text-wrap: pretty;
+}
+
+.empty {
+  max-width: 54ch;
+  color: var(--text-3);
+}
+
+.ask {
+  margin: 0;
+  padding: 2px 0 2px var(--s3);
+  border-left: 1px solid var(--line-strong);
+  color: var(--text-2);
+}
+
+.ask > :global(.t-caption) {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--text-3);
+}
+
+.ask p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--s3);
+  margin: var(--s1) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-2);
+}
+
+.files li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.files svg {
+  flex: none;
+  color: var(--text-3);
+}
+
+.fileLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fileName {
+  color: var(--text);
+  text-decoration: underline 1px var(--signal);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.fileLink:hover .fileName {
+  text-decoration-thickness: 2px;
+}
+
+.fileShowing {
+  color: var(--text-3);
+}
+
+/* In the foot's own flow, above the now line, so it never covers the narration. */
+.behind {
+  justify-self: start;
+}
+
+.foot:empty {
+  display: none;
+}
+
+.foot {
+  position: relative;
+  flex: none;
+  display: grid;
+  gap: var(--s2);
+  padding: var(--s3);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+/* The conversation and its foot keep to one centred measure; without one they take the column. The
+   content's measure includes its side padding (--s5) and the foot's track does not, so the track is the measure, or the
+   room the column has when that is less, less that padding, and the composer lines up with the text above it. */
+.column .content {
+  max-width: var(--conversation-measure, none);
+  margin-inline: auto;
+}
+
+/* A scrollbar that takes room narrows the scroller; the foot keeps the same gutter, so the two stay centred alike. */
+.column .scroll {
+  scrollbar-gutter: stable;
+}
+
+.column .foot {
+  overflow-y: hidden;
+  scrollbar-gutter: stable;
+  grid-template-columns: minmax(0, calc(min(var(--conversation-measure, 100% + var(--s3) * 2), 100% + var(--s3) * 2) - var(--s5) * 2));
+  justify-content: center;
+}
+
+/* On a phone the composer takes the whole column less a 16 px gutter at each side. */
+@media (max-width: 899px) {
+  .column .foot {
+    padding-inline: var(--s4);
+    scrollbar-gutter: auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Ready-made conversation items, one after another; a message from the person opens a new stretch of the story. */
+.entries {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+
+.entries > .ask {
+  margin-bottom: var(--s2);
+}
+
+.entries > .ask:not(:first-child) {
+  margin-top: var(--s4);
+}

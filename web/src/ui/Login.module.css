@@ -1,0 +1,150 @@
+.page {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 0 var(--s4);
+}
+
+.main {
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  padding-top: 22vh;
+}
+
+.form {
+  display: grid;
+  gap: var(--s2);
+}
+
+.form > button {
+  justify-self: start;
+  margin-top: var(--s2);
+}
+
+.form :global(.live-dot) {
+  background: currentColor;
+}
+
+.lede {
+  margin-bottom: var(--s4);
+  color: var(--text-2);
+}
+
+.label {
+  color: var(--text-2);
+}
+
+.input {
+  height: 36px;
+  padding: 0 var(--s3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.input:focus-visible {
+  outline-offset: 0;
+}
+
+.input[aria-invalid] {
+  border-color: var(--err);
+}
+
+.foot {
+  max-width: 360px;
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--s6) 0;
+  color: var(--text-3);
+}
+
+/* The site's name and question, over its forms. */
+.heading {
+  display: grid;
+  gap: var(--s1);
+}
+
+.eyebrow {
+  color: var(--signal);
+  font-weight: 600;
+}
+
+/* With the own-key door on: both forms side by side in one panel, the person's own key first. */
+.wide .main,
+.wide .foot {
+  max-width: 760px;
+}
+
+.wide .main {
+  padding-top: 14vh;
+}
+
+.wide .heading {
+  margin-bottom: var(--s7);
+}
+
+.doors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+
+.doors > .form {
+  align-content: start;
+  min-width: 0;
+  padding: var(--s5) var(--s6) var(--s6);
+}
+
+.doors > .form + .form {
+  border-left: 1px solid var(--line);
+}
+
+.doors .lede {
+  margin-bottom: var(--s2);
+}
+
+.stored {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  min-height: 36px;
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.link:hover {
+  color: var(--text);
+}
+
+.note {
+  margin-top: var(--s1);
+  color: var(--text-3);
+}
+
+@media (max-width: 719px) {
+  .doors {
+    grid-template-columns: 1fr;
+  }
+
+  .doors > .form + .form {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+}

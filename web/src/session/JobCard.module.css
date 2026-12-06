@@ -1,0 +1,207 @@
+/* A quantum run as a card in the conversation, drawn as an output card is: its name underlined in the signal colour,
+   its state and clock, where it runs, its atoms, its stage on a track, and "Open" with an arrow. The whole card opens
+   the run in the Quantum tab. */
+
+.job {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+  padding: 10px 12px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--surface);
+  transition: border-color var(--dur-1) var(--ease-out);
+}
+
+.job:hover {
+  border-color: var(--text);
+}
+
+.job:active {
+  background: var(--surface-2);
+}
+
+.job:has(.jobTitle:focus-visible) {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+/* everything spans the card but the head, which shares its first row with "Open" */
+.job > * {
+  grid-column: 1 / -1;
+}
+
+/* The name never breaks; the state follows it on the same line when there is room, and wraps onto lines of its own
+   under it when there is not, so a long state such as waiting on another session's run is read whole. */
+.job > .jobHead {
+  grid-column: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 10px;
+  min-width: 0;
+}
+
+.jobTitle {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+  text-align: left;
+  text-decoration: underline 1px var(--signal);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.jobTitle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.jobTitle:focus-visible {
+  outline: none;
+}
+
+.job:hover .jobTitle {
+  text-decoration-thickness: 2px;
+}
+
+.jobState {
+  min-width: 0;
+  color: var(--text-2);
+}
+
+/* the clock stays whole after the words; its no-break space is a whole cell in the mono face, see the step times in
+   Conversation.module.css */
+.jobState > :global(.id) {
+  margin-left: var(--s2);
+  white-space: nowrap;
+  word-spacing: -0.35em;
+}
+
+.job > .open,
+.job > .showing {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  color: var(--text);
+}
+
+.job > .showing {
+  color: var(--text-2);
+}
+
+.open svg {
+  color: var(--signal);
+  transition: transform 120ms var(--ease-out);
+}
+
+.job:hover .open svg {
+  transform: translateX(2px);
+}
+
+.jobLine {
+  margin-top: 2px;
+  color: var(--text-3);
+}
+
+/* One circle per atom, scaled down to the card's width when there are many. */
+.atoms {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-top: var(--s2);
+}
+
+.atoms circle {
+  fill: var(--quantum);
+}
+
+.atoms[data-look="live"] circle {
+  fill-opacity: 0.35;
+}
+
+.atoms[data-look="failed"] circle {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.track,
+.stages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.track {
+  margin-top: 10px;
+}
+
+.segment {
+  box-sizing: border-box;
+  height: 3px;
+  background: var(--line);
+}
+
+.segment[data-state="done"],
+.segment[data-state="live"] {
+  background: var(--quantum);
+}
+
+.segment[data-state="live"] {
+  animation: fade 1.4s ease-in-out infinite;
+}
+
+/* the stage a failed run reached, hollow: a run that failed is said in words, never in an alarm colour */
+.segment[data-state="failed"] {
+  border: 1px solid var(--line-strong);
+  background: none;
+}
+
+@keyframes fade {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.stages {
+  margin: var(--s1) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-3);
+}
+
+.stages [aria-current] {
+  color: var(--text);
+}
+
+.error {
+  margin-top: var(--s2);
+  color: var(--text-2);
+}
+
+/* What the finished run did, under a hairline. */
+.statements {
+  display: grid;
+  gap: var(--s1);
+  margin-top: var(--s3);
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--text-2);
+}

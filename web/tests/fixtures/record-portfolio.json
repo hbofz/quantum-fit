@@ -1,0 +1,390 @@
+{
+ "job_id": "q1",
+ "backend": "local",
+ "emulator": "QuTiP exact",
+ "batch_id": "local-359f5005e1de",
+ "atoms": 10,
+ "shots": 500,
+ "timings": {
+  "queued_s": 6.080997991375625e-06,
+  "ran_s": 74.21874769799615,
+  "seconds": 74.264
+ },
+ "replayed": false,
+ "facts": {
+  "weights_in_problem": false,
+  "weights_used_in_quantum_run": false,
+  "weights_need_local_detuning": false,
+  "embedding": "spring",
+  "mismatches": 0,
+  "fresnel_check": [
+   "minimum distance 2.02 µm is below 5 µm",
+   "pulse amplitude 12.57 rad/µs exceeds the 11.31 rad/µs maximum",
+   "pulse detuning 125.66 rad/µs exceeds the 62.83 rad/µs maximum",
+   "needs a custom trap layout"
+  ],
+  "statements": [
+   "The run used one global pulse, as current Pasqal hardware does."
+  ]
+ },
+ "record": {
+  "items": [
+   {
+    "atom": 0,
+    "id": "AAPL",
+    "label": "Apple",
+    "weight": null
+   },
+   {
+    "atom": 1,
+    "id": "MSFT",
+    "label": "Microsoft",
+    "weight": null
+   },
+   {
+    "atom": 2,
+    "id": "GOOGL",
+    "label": "Alphabet (Class A)",
+    "weight": null
+   },
+   {
+    "atom": 3,
+    "id": "AMZN",
+    "label": "Amazon.com",
+    "weight": null
+   },
+   {
+    "atom": 4,
+    "id": "NVDA",
+    "label": "NVIDIA",
+    "weight": null
+   },
+   {
+    "atom": 5,
+    "id": "META",
+    "label": "Meta Platforms",
+    "weight": null
+   },
+   {
+    "atom": 6,
+    "id": "TSLA",
+    "label": "Tesla",
+    "weight": null
+   },
+   {
+    "atom": 7,
+    "id": "BRK.B",
+    "label": "Berkshire Hathaway (Class B)",
+    "weight": null
+   },
+   {
+    "atom": 8,
+    "id": "JNJ",
+    "label": "Johnson & Johnson",
+    "weight": null
+   },
+   {
+    "atom": 9,
+    "id": "V",
+    "label": "Visa (Class A)",
+    "weight": null
+   }
+  ],
+  "weight_label": null,
+  "conflicts": {
+   "pairs": [
+    [
+     "AAPL",
+     "MSFT"
+    ],
+    [
+     "GOOGL",
+     "META"
+    ]
+   ],
+   "radius": null,
+   "geographic": false,
+   "coords": null
+  },
+  "register": {
+   "atoms_um": [
+    [
+     11.823,
+     1.298
+    ],
+    [
+     9.782,
+     1.139
+    ],
+    [
+     -2.921,
+     -14.799
+    ],
+    [
+     -11.164,
+     14.156
+    ],
+    [
+     15.627,
+     -8.765
+    ],
+    [
+     -0.937,
+     -15.157
+    ],
+    [
+     0.594,
+     17.794
+    ],
+    [
+     -15.888,
+     -12.727
+    ],
+    [
+     -19.312,
+     4.74
+    ],
+    [
+     12.396,
+     12.32
+    ]
+   ],
+   "method": "spring",
+   "blockade_um": 6.402675875387433,
+   "scale_um_per_unit": null,
+   "unit": null,
+   "mismatched": []
+  },
+  "pulse": {
+   "duration_ns": 4000,
+   "amplitude": [
+    1e-09,
+    4.850055051963065,
+    12.566370614359172,
+    11.882582923954192,
+    1e-09
+   ],
+   "detuning": [
+    -125.66370614359172,
+    -23.735663070454464,
+    2.429518510655143,
+    13.330733571729787,
+    31.06390344878028
+   ],
+   "local_depth": null,
+   "local_weights": null
+  },
+  "readings": {
+   "rows": [
+    {
+     "bits": "1001111111",
+     "count": 133,
+     "chosen": [
+      "AAPL",
+      "AMZN",
+      "NVDA",
+      "META",
+      "TSLA",
+      "BRK.B",
+      "JNJ",
+      "V"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "AAPL",
+      "AMZN",
+      "NVDA",
+      "META",
+      "TSLA",
+      "BRK.B",
+      "JNJ",
+      "V"
+     ],
+     "score": 8.0
+    },
+    {
+     "bits": "0111101111",
+     "count": 128,
+     "chosen": [
+      "MSFT",
+      "GOOGL",
+      "AMZN",
+      "NVDA",
+      "TSLA",
+      "BRK.B",
+      "JNJ",
+      "V"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "MSFT",
+      "GOOGL",
+      "AMZN",
+      "NVDA",
+      "TSLA",
+      "BRK.B",
+      "JNJ",
+      "V"
+     ],
+     "score": 8.0
+    },
+    {
+     "bits": "0101111111",
+     "count": 122,
+     "chosen": [
+      "MSFT",
+      "AMZN",
+      "NVDA",
+      "META",
+      "TSLA",
+      "BRK.B",
+      "JNJ",
+      "V"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "MSFT",
+      "AMZN",
+      "NVDA",
+      "META",
+      "TSLA",
+      "BRK.B",
+      "JNJ",
+      "V"
+     ],
+     "score": 8.0
+    },
+    {
+     "bits": "1011101111",
+     "count": 112,
+     "chosen": [
+      "AAPL",
+      "GOOGL",
+      "AMZN",
+      "NVDA",
+      "TSLA",
+      "BRK.B",
+      "JNJ",
+      "V"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "AAPL",
+      "GOOGL",
+      "AMZN",
+      "NVDA",
+      "TSLA",
+      "BRK.B",
+      "JNJ",
+      "V"
+     ],
+     "score": 8.0
+    },
+    {
+     "bits": "1111111111",
+     "count": 3,
+     "chosen": [
+      "AAPL",
+      "MSFT",
+      "GOOGL",
+      "AMZN",
+      "NVDA",
+      "META",
+      "TSLA",
+      "BRK.B",
+      "JNJ",
+      "V"
+     ],
+     "kept": false,
+     "closed": [
+      "MSFT",
+      "META"
+     ],
+     "items": [
+      "AAPL",
+      "GOOGL",
+      "AMZN",
+      "NVDA",
+      "TSLA",
+      "BRK.B",
+      "JNJ",
+      "V"
+     ],
+     "score": 8.0
+    },
+    {
+     "bits": "0101111101",
+     "count": 1,
+     "chosen": [
+      "MSFT",
+      "AMZN",
+      "NVDA",
+      "META",
+      "TSLA",
+      "BRK.B",
+      "V"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "MSFT",
+      "AMZN",
+      "NVDA",
+      "META",
+      "TSLA",
+      "BRK.B",
+      "V"
+     ],
+     "score": 7.0
+    },
+    {
+     "bits": "1011101101",
+     "count": 1,
+     "chosen": [
+      "AAPL",
+      "GOOGL",
+      "AMZN",
+      "NVDA",
+      "TSLA",
+      "BRK.B",
+      "V"
+     ],
+     "kept": true,
+     "closed": [],
+     "items": [
+      "AAPL",
+      "GOOGL",
+      "AMZN",
+      "NVDA",
+      "TSLA",
+      "BRK.B",
+      "V"
+     ],
+     "score": 7.0
+    }
+   ],
+   "shots": 500,
+   "feasible": 497,
+   "best": {
+    "items": [
+     "AAPL",
+     "AMZN",
+     "NVDA",
+     "META",
+     "TSLA",
+     "BRK.B",
+     "JNJ",
+     "V"
+    ],
+    "score": 8.0,
+    "count": 133
+   },
+   "random_best": 8.0,
+   "random_shots": 500
+  }
+ }
+}

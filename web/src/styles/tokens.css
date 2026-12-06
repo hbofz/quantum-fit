@@ -1,0 +1,104 @@
+/*
+ * The only place raw colours live: ink, paper and signal. Light is the default. Signal (burnt vermilion) is the answer
+ * and the way into it; cobalt and ochre are data only.
+ */
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: oklch(0.978 0.003 85);
+  --surface: oklch(0.995 0.002 85);
+  --surface-2: oklch(0.955 0.005 80);
+  --selected: oklch(0.93 0.006 80);
+  --line: oklch(0.87 0.006 75);
+  --line-strong: oklch(0.63 0.01 75);
+  --text: oklch(0.20 0.012 60);
+  --text-2: oklch(0.43 0.012 65);
+  --text-3: oklch(0.50 0.01 70);
+  --signal: oklch(0.55 0.17 38);
+  --signal-press: oklch(0.50 0.16 36);
+  --on-signal: oklch(0.995 0.002 85);
+  --live: oklch(0.20 0.012 60);
+  --decision: oklch(0.55 0.17 38);
+  --decision-weight: 600;
+  --quantum: oklch(0.48 0.13 250);
+  --classical: oklch(0.64 0.13 72);
+  --classical-text: oklch(0.50 0.10 68);
+  --ok: oklch(0.48 0.09 160);
+  --err: oklch(0.47 0.16 22);
+  --well: oklch(0.978 0.003 85);
+  --well-line: oklch(0.87 0.006 75);
+  --map-land: oklch(0.97 0.004 85);
+  --map-water: oklch(0.925 0.008 230);
+  --map-river: oklch(0.80 0.02 230);
+  --map-road: oklch(0.45 0.01 70 / 0.45);
+  --map-road-minor: oklch(0.45 0.01 70 / 0.16);
+  --map-boundary: oklch(0.45 0.01 70 / 0.30);
+  --hillshade: oklch(0.35 0.01 70 / 0.55);
+  --hillshade-highlight: transparent;
+  --chart-3: oklch(0.56 0.10 175);
+  --chart-4: oklch(0.60 0.12 345);
+  --radius-panel: 2px;
+  --radius-control: 1px;
+  --shadow-pop: none;
+  --primary-hover: oklch(0.50 0.16 36);
+  --primary-press: oklch(0.46 0.15 34);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: oklch(0.17 0.005 80);
+  --surface: oklch(0.20 0.005 80);
+  --surface-2: oklch(0.235 0.005 80);
+  --selected: oklch(0.27 0.006 80);
+  --line: oklch(1 0 0 / 0.08);
+  --line-strong: oklch(1 0 0 / 0.36);
+  --text: oklch(0.93 0.01 85);
+  --text-2: oklch(0.72 0.01 85);
+  --text-3: oklch(0.64 0.01 85);
+  --signal: oklch(0.71 0.15 42);
+  --signal-press: oklch(0.66 0.15 40);
+  --on-signal: oklch(0.17 0.005 80);
+  --live: oklch(0.82 0.14 80);
+  --decision: oklch(0.71 0.15 42);
+  --decision-weight: 600;
+  --quantum: oklch(0.72 0.10 250);
+  --classical: oklch(0.78 0.12 78);
+  --classical-text: oklch(0.78 0.12 78);
+  --ok: oklch(0.74 0.11 155);
+  --err: oklch(0.68 0.16 22);
+  --well: oklch(0.17 0.005 80);
+  --well-line: oklch(1 0 0 / 0.08);
+  --map-land: oklch(0.155 0.005 80);
+  --map-water: oklch(0.23 0.012 230);
+  --map-river: oklch(0.40 0.04 235);
+  --map-road: oklch(1 0 0 / 0.22);
+  --map-road-minor: oklch(1 0 0 / 0.08);
+  --map-boundary: oklch(1 0 0 / 0.16);
+  --hillshade: oklch(0 0 0 / 0.75);
+  --hillshade-highlight: oklch(1 0 0 / 0.10);
+  --chart-3: oklch(0.72 0.10 175);
+  --chart-4: oklch(0.74 0.11 345);
+  --radius-panel: 2px;
+  --radius-control: 1px;
+  --shadow-pop: none;
+  --primary-hover: oklch(0.66 0.15 40);
+  --primary-press: oklch(0.62 0.15 38);
+}
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-1: 120ms;
+  --header-h: 44px;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s7: 28px;
+  --s8: 32px;
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --font-serif: "Source Serif 4 Variable", Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}
