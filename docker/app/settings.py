@@ -22,9 +22,13 @@ def save(key: str) -> None:
                 "QFIT_USD": "20", "QFIT_MAX_JOBS": "0"}
     ENV_FILE.parent.mkdir(parents=True, exist_ok=True)
     fd, new = tempfile.mkstemp(dir=ENV_FILE.parent)  # mode 600 from the start
-    with os.fdopen(fd, "w") as f:
-        f.writelines(f"{name}={value}\n" for name, value in settings.items())
-    os.replace(new, ENV_FILE)
+    try:
+        with os.fdopen(fd, "w") as f:
+            f.writelines(f"{name}={value}\n" for name, value in settings.items())
+        os.replace(new, ENV_FILE)
+    except BaseException:
+        os.unlink(new)  # it holds the key
+        raise
 
 
 def main(command: str) -> None:

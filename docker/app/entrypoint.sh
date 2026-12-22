@@ -15,7 +15,7 @@ fi
 ln -sfn /opt/browsers "$HOME/.cache/ms-playwright"
 
 gid=$(stat -c %g /var/run/docker.sock)
-getent group "$gid" >/dev/null || groupadd --gid "$gid" docker-host
+getent group "$gid" >/dev/null || groupadd --gid "$gid" "docker-host-$gid"
 usermod -aG "$gid" qfit
 
 # The server listens on loopback only, which a published port cannot reach. setsid puts the relay and the process it
@@ -28,15 +28,22 @@ server=$!
 # The server waits for open connections before it closes its sessions and removes their containers, and an open page
 # holds one for as long as it is open. Ending the relay first lets it finish before Docker loses patience.
 stop() {
-  kill -- "-$relay" || true
-  kill "$server" || true
+  trap '' TERM INT  # a second signal must not cut the wait for the server short
+  kill -- "-$relay" 2>/dev/null || true
+  kill "$server" 2>/dev/null || true
 }
-trap stop TERM INT
+stopping=
+trap 'stopping=1; stop' TERM INT
 
 code=0
-wait "$server" || code=$?
-if ((code > 128)) && kill -0 "$server" 2>/dev/null; then  # the signal cut the wait short
+wait -n "$relay" "$server" || code=$?
+if [[ $stopping ]]; then
   code=0
   wait "$server" || code=$?
+elif kill -0 "$server" 2>/dev/null; then
+  echo "The relay on port 8480 ended, so the site is stopping too." >&2
+  stop
+  wait "$server" || true
+  code=1
 fi
 exit "$code"
