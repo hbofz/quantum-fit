@@ -1,0 +1,57 @@
+# Builds the two images the notebook downloads, for Intel and Apple chips, tests them, and uploads them.
+name: images
+on:
+  push:
+    branches: [docker]
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+concurrency: images
+env:
+  APP: ghcr.io/hbofz/quantum-fit-app
+  WORKSPACE: ghcr.io/hbofz/quantum-fit-workspace
+  SOURCE: org.opencontainers.image.source=https://github.com/hbofz/quantum-fit
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - {arch: amd64, runner: ubuntu-24.04}
+          - {arch: arm64, runner: ubuntu-24.04-arm}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build the workspace image
+        run: |
+          # the server rebuilds the image unless this label matches image_hash() in qfit/agent/container.py
+          hash=$(cd docker/workspace && cat Dockerfile requirements.txt workspace.py | sha256sum | cut -c1-12)
+          docker build --label "qfit.hash=$hash" --label "$SOURCE" -t qfit-workspace:1 docker/workspace
+      - name: Build the app image
+        run: docker build --label "$SOURCE" -f docker/app/Dockerfile -t "$APP:1" .
+      - name: Test them
+        run: |
+          # Ubuntu 24.04 blocks the user namespaces that Chromium's sandbox needs
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          pipx install uv
+          uv run --frozen pytest docker/app/test_app.py -q
+      - name: Upload them
+        run: |
+          echo "${{ github.token }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker tag "$APP:1" "$APP:1-${{ matrix.arch }}"
+          docker tag qfit-workspace:1 "$WORKSPACE:1-${{ matrix.arch }}"
+          docker push "$APP:1-${{ matrix.arch }}"
+          docker push "$WORKSPACE:1-${{ matrix.arch }}"
+
+  join:
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Put both chips under one tag
+        run: |
+          echo "${{ github.token }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          for image in "$APP" "$WORKSPACE"; do
+            docker buildx imagetools create -t "$image:1" "$image:1-amd64" "$image:1-arm64"
+          done
